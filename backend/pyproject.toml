@@ -1,0 +1,21 @@
+[tool.mypy]
+mypy_path = "src"
+check_untyped_defs = true
+ignore_missing_imports = true
+follow_imports = "skip"
+strict = true
+exclude = [
+    'test/.+\.py$',
+    'dist/.+'
+]
+
+[tool.flake8]
+cwd='src'
+max-line-length=120
+ignore=['F401', 'E226', 'E704', 'W504', 'E266', 'E241']
+exclude=[
+	'.git',
+	'__pycache__',
+	'build',
+	'dist',
+]
