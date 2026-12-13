@@ -1,0 +1,11 @@
+{
+	"nodes":[
+		{"id":"a6499edc561b2103","type":"group","x":-880,"y":-520,"width":400,"height":500,"color":"6","label":"Общие положения"},
+		{"id":"5848cfe46aca534c","type":"group","x":-420,"y":-520,"width":400,"height":500,"label":"Frontend"},
+		{"id":"369c2c3d2592d5fa","type":"group","x":40,"y":-520,"width":400,"height":500,"label":"Backend"},
+		{"id":"536d2fdbde98ec6e","type":"text","text":"Будет репозиторий на каком-нибудь github\n\nУ каждого для каждой задачи будут свои локальные ветки\n\nИх надо pull request'ить и соответственно проводить code review\n\nБДшки не будет загружать в гит\n\nКод пишем:\n- функции - camelCase\n- классы - PascalCase\n- переменные и файлы - snake_case\n\n\n","x":-860,"y":-500,"width":360,"height":460},
+		{"id":"94ac88b89d86b30d","type":"text","text":"- media\n- static\n\t- js\n\t- css\n- templates\n- uploads","x":-400,"y":-500,"width":360,"height":200},
+		{"id":"d9cb62759adc3a33","type":"text","text":"","x":60,"y":-500,"width":360,"height":200}
+	],
+	"edges":[]
+}

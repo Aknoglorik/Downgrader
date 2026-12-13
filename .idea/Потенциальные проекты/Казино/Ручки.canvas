@@ -1,0 +1,29 @@
+{
+	"nodes":[
+		{"id":"154f86d930da0920","type":"text","text":"localhost:8080","x":220,"y":-340,"width":250,"height":60},
+		{"id":"bf2847626bdebd02","type":"text","text":"/faq/","x":540,"y":-100,"width":250,"height":60,"color":"4"},
+		{"id":"00c9186be4442e30","type":"text","text":"Часто задаваемые вопросы","x":540,"y":-11,"width":250,"height":80,"color":"4"},
+		{"id":"a82566ce036cfd08","type":"text","text":"/credits/","x":860,"y":-100,"width":250,"height":60,"color":"5"},
+		{"id":"636535d82e09ec32","type":"text","text":"Взять денег в кредит\n\nPOST Подписать соглашение","x":860,"y":-11,"width":250,"height":111,"color":"5"},
+		{"id":"6e576f67a84fc4f7","type":"text","text":"Страница кейсов","x":-100,"y":-11,"width":250,"height":60,"color":"2"},
+		{"id":"09e51e7d65d1752a","type":"text","text":"/case/{name}/","x":-100,"y":140,"width":250,"height":60,"color":"2"},
+		{"id":"ef4b6307a3effd3d","type":"text","text":"Страница крутки кейса\n\nPOST: Запустить крутку","x":-100,"y":229,"width":250,"height":91,"color":"2"},
+		{"id":"9ed863d8d5def38c","type":"text","text":"/downgrade/","x":220,"y":-100,"width":250,"height":60,"color":"3"},
+		{"id":"e5c708e97b5990cf","type":"text","text":"Страница режима \"Понижение\"\n\nPOST Запустить крутку","x":220,"y":-11,"width":250,"height":111,"color":"3"},
+		{"id":"0fabcbd7fc3ba599","type":"text","text":"/case/","x":-100,"y":-100,"width":250,"height":60,"color":"2"},
+		{"id":"0b98d632435e6be9","type":"text","text":"/about/","x":860,"y":-340,"width":250,"height":60,"color":"6"},
+		{"id":"db6d16691813e00e","type":"text","text":"/","x":-420,"y":-340,"width":250,"height":60,"color":"1"},
+		{"id":"75cd528f7b193342","type":"text","text":"Главная страница\n\nОписание насколько мы ахуеные\n\nЧенить типа трейлера кс на фоне","x":-420,"y":-251,"width":250,"height":300,"color":"1"},
+		{"id":"8a355444c5b28703","x":217,"y":-589,"width":250,"height":60,"type":"text","text":"inventory/ Профиль"}
+	],
+	"edges":[
+		{"id":"702ed5ba186aa63e","fromNode":"0fabcbd7fc3ba599","fromSide":"bottom","toNode":"09e51e7d65d1752a","toSide":"top"},
+		{"id":"db804abd04bbda0f","fromNode":"154f86d930da0920","fromSide":"bottom","toNode":"9ed863d8d5def38c","toSide":"top"},
+		{"id":"5f0b26472501e924","fromNode":"154f86d930da0920","fromSide":"right","toNode":"a82566ce036cfd08","toSide":"top"},
+		{"id":"29a0ec5e1ca36cb6","fromNode":"154f86d930da0920","fromSide":"right","toNode":"bf2847626bdebd02","toSide":"top"},
+		{"id":"2284e1330b4b41b2","fromNode":"154f86d930da0920","fromSide":"left","toNode":"0fabcbd7fc3ba599","toSide":"top"},
+		{"id":"c418868d1ea726af","fromNode":"154f86d930da0920","fromSide":"right","toNode":"0b98d632435e6be9","toSide":"left"},
+		{"id":"ef460b93a61ba7ff","fromNode":"154f86d930da0920","fromSide":"left","toNode":"db6d16691813e00e","toSide":"right"},
+		{"id":"e854371ea2671ad7","fromNode":"154f86d930da0920","fromSide":"top","toNode":"8a355444c5b28703","toSide":"bottom"}
+	]
+}

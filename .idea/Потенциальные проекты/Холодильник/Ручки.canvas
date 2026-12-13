@@ -1,0 +1,16 @@
+{
+	"nodes":[
+		{"id":"db6d16691813e00e","type":"text","text":"/","x":-422,"y":-129,"width":250,"height":60,"color":"1"},
+		{"id":"75cd528f7b193342","type":"text","text":"Главная страница","x":-422,"y":-40,"width":250,"height":60,"color":"1"},
+		{"id":"0fabcbd7fc3ba599","type":"text","text":"/products/","x":-100,"y":-129,"width":250,"height":60,"color":"2"},
+		{"id":"154f86d930da0920","type":"text","text":"localhost:8080","x":-100,"y":-320,"width":250,"height":60},
+		{"id":"6e576f67a84fc4f7","type":"text","text":"БДшка с едой","x":-100,"y":-40,"width":250,"height":60,"color":"2"},
+		{"id":"8526e02b5815d331","x":-100,"y":94,"width":250,"height":60,"color":"2","type":"text","text":"products/{name}/"},
+		{"id":"963df1d042b2985c","x":-100,"y":180,"width":250,"height":60,"color":"2","type":"text","text":"Страница карточка продукта"}
+	],
+	"edges":[
+		{"id":"b78da3529ac802c7","fromNode":"154f86d930da0920","fromSide":"bottom","toNode":"db6d16691813e00e","toSide":"top"},
+		{"id":"368a387408c3d0ed","fromNode":"154f86d930da0920","fromSide":"bottom","toNode":"0fabcbd7fc3ba599","toSide":"top"},
+		{"id":"c406f231df59c400","fromNode":"0fabcbd7fc3ba599","fromSide":"bottom","toNode":"8526e02b5815d331","toSide":"top"}
+	]
+}
