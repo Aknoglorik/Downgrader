@@ -2,6 +2,8 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Routes, Route } from 'react-router'
 
+import DefaultPage from '@/pages/DefaultPage'
+
 import HomePage from '@/pages/Home'
 import CasesPage from '@/pages/Cases'
 import OpenCasePage from '@/pages/Case'
@@ -18,13 +20,13 @@ createRoot(document.getElementById('root')!).render(
             <Routes>
 
                 {/* site pages */}
-                <Route path='/' element={ <HomePage /> }/>
-                <Route path='/case' element={ <CasesPage /> }/>
-                <Route path='/case/:name' element={ <OpenCasePage /> }/>
-                <Route path='/downgrade' element={ <DowngradePage /> }/>
-                <Route path='/credits' element={ <h1>Кретиды</h1> }/>
-                <Route path='/faq' element={ <FAQPage /> }/>
-                <Route path='/about' element={ <AboutPage /> }/>
+                <Route path='/' element={ <DefaultPage use_nav={false} page={ <HomePage /> } /> }/>
+                <Route path='/case' element={ <DefaultPage page={ <CasesPage /> } /> }/>
+                <Route path='/case/:name' element={ <DefaultPage page={ <OpenCasePage /> } /> }/>
+                <Route path='/downgrade' element={ <DefaultPage page={ <DowngradePage /> } /> }/>
+                <Route path='/credits' element={ <DefaultPage page={ <h1>Кретиды</h1> } /> }/>
+                <Route path='/faq' element={ <DefaultPage page={ <FAQPage /> } /> }/>
+                <Route path='/about' element={ <DefaultPage page={ <AboutPage /> } /> }/>
 
                 {/* user pages */}
                 <Route path='/inventory' element={ <h1>Inventory</h1> }/>
