@@ -2,9 +2,14 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Routes, Route } from 'react-router'
 
-import App from './App.tsx'
+import HomePage from '@/pages/Home'
+import CasesPage from '@/pages/Cases'
+import OpenCasePage from '@/pages/Case'
+import DowngradePage from '@/pages/Downgrade'
+import AboutPage from '@/pages/About'
+import FAQPage from '@/pages/FAQ'
 
-import './styles/index.css'
+import '@/styles/index.css'
 
 
 createRoot(document.getElementById('root')!).render(
@@ -13,13 +18,13 @@ createRoot(document.getElementById('root')!).render(
             <Routes>
 
                 {/* site pages */}
-                <Route path='/' element={ <App /> }/>
-                <Route path='/case' element={ <h1>case</h1> }/>
-                <Route path='/case/:name' element={ <h1>case int</h1> }/>
-                <Route path='/downgrade' element={ <h1>down</h1> }/>
-                <Route path='/credits' element={ <h1>cred</h1> }/>
-                <Route path='/faq' element={ <h1>faq</h1> }/>
-                <Route path='/about' element={ <h1>Abt</h1> }/>
+                <Route path='/' element={ <HomePage /> }/>
+                <Route path='/case' element={ <CasesPage /> }/>
+                <Route path='/case/:name' element={ <OpenCasePage /> }/>
+                <Route path='/downgrade' element={ <DowngradePage /> }/>
+                <Route path='/credits' element={ <h1>Кретиды</h1> }/>
+                <Route path='/faq' element={ <FAQPage /> }/>
+                <Route path='/about' element={ <AboutPage /> }/>
 
                 {/* user pages */}
                 <Route path='/inventory' element={ <h1>Inventory</h1> }/>

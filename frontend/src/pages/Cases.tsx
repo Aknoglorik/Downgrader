@@ -1,14 +1,13 @@
 import NavBar from '@/components/navbar/NavBar'
-import './styles/App.css'
 
-function App() {
+function CasesPage() {
 
     return (
         <>
             <NavBar />
-            <h1>AAAAAAAAAAAAAAAAAAAAAAAA</h1>
+            <h1>Кейсики</h1>
         </>
     )
 }
 
-export default App
+export default CasesPage
