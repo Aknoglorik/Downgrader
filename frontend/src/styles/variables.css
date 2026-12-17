@@ -13,6 +13,10 @@
   --accent-1-clr: #e99119;
   --accent-11-clr: #dbc69e;
   --accent-2-clr: #255589;
-  --accent-21-clr: #998e91;
+  --accent-21-clr:rgb(61, 100, 142);
+  --accent-22-clr: #998e91;
+
+  --footer-min-height: 30vh;
+  --header-min-height: 30vh;
   --padding-base: 16px;
 }

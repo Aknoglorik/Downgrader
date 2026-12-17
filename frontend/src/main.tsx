@@ -14,6 +14,7 @@ import InventoryPage from '@/pages/Inventory'
 
 import '@/styles/variables.css'
 import '@/styles/index.css'
+import '@/assets/fonts/stylesheet.css'
 
 
 createRoot(document.getElementById('root')!).render(

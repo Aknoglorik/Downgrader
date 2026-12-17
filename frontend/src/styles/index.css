@@ -1,5 +1,7 @@
 * {
     box-sizing: inherit;
+    font-family: "MTS Sans";
+    font-weight: bold;
 }
 
 html {
@@ -12,7 +14,7 @@ body {
     padding: 0;
     margin: 0;
     background-color: var(--base-clr);
-    color: var(--accent-11-clr)
+    color: var(--accent-11-clr);
 }
 
 #root {
@@ -31,6 +33,16 @@ main {
     gap: 20px;
 }
 
+.y-spacer {
+    flex: 1;
+    background-color: var(--dark-base-clr);
+}
+
+#home-page-container {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - 35vh); /* Вся секция минимум на весь экран */
+}
 
 #wrapper_video {
     display: grid;
@@ -84,19 +96,20 @@ main {
 }
 
 #big_btn {
-    border: 5px solid red;
-    border-radius: 5px;
-    color: white;
-    background-color: tomato;
-    min-width: 200px;
-    min-height: 100px;
+    border-radius: 22px;
+    color: var(--accent-1-clr);
+    background-color: var(--accent-2-clr);
+    padding: 15px 32px;
+    height: unset;
+    /* min-width: 200px; */
+    /* min-height: 100px; */
     display: inline-flex;   /* Или display: flex, если ссылка на всю ширину */
     align-items: center;    /* Центрирует текст строго по вертикали */
     justify-content: center;/* Центрирует по горизонтали (опционально) */
-    padding: 0 20px;        /* Внутренние отступы по бокам */
     text-decoration: none;
+    font-size: 22px;
 }
 
 #big_btn:hover {
-    background-color: red;
+    background-color: var(--accent-21-clr);
 }
