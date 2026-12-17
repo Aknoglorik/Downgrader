@@ -1,9 +1,12 @@
+import { useParams } from "react-router"
+
 
 function OpenCasePage() {
+    let { name } = useParams()
 
     return (
         <main>
-            <h1>Кейсики</h1>
+            <h1>Кейсик #{name}</h1>
         </main>
     )
 }
