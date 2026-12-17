@@ -6,6 +6,7 @@ function OpenCasePage() {
 
     return (
         <main>
+            <title>Кейсик #{name}</title>
             <h1>Кейсик #{name}</h1>
         </main>
     )
