@@ -12,6 +12,7 @@ import AboutPage from '@/pages/About'
 import FAQPage from '@/pages/FAQ'
 import InventoryPage from '@/pages/Inventory'
 
+import '@/styles/variables.css'
 import '@/styles/index.css'
 
 

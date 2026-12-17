@@ -3,4 +3,5 @@ footer {
     min-height: 30vh;
     flex-grow: 0;
     flex-shrink: 0;
+    background-color: var(--dark-base-clr);
 }

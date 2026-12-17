@@ -1,0 +1,18 @@
+
+:root {
+  /* --main-color: #3498db;
+  --a: #82ad51;
+  --a2: #bed4a4;
+  --a2: #2d3c1c;
+  --a2: #848274;
+  --a2: #b1afa2;
+  --a2: #4c542c; */
+  --base-clr: #19080f;
+  --light-base-clr: #3c1425;
+  --dark-base-clr: #0c0408;
+  --accent-1-clr: #e99119;
+  --accent-11-clr: #dbc69e;
+  --accent-2-clr: #255589;
+  --accent-21-clr: #998e91;
+  --padding-base: 16px;
+}
