@@ -2,9 +2,9 @@
 function FAQPage() {
 
     return (
-        <>
+        <main>
             <h1>Кейсики</h1>
-        </>
+        </main>
     )
 }
 
