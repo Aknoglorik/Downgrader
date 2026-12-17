@@ -1,13 +1,28 @@
+* {
+    box-sizing: inherit;
+}
+
+html {
+    height: 100%;
+    box-sizing: border-box;
+}
+
 body {
     min-height: 100vh;
+    padding: 0;
+    margin: 0;
 }
 
 #root {
     min-height: 100vh;
-}
+/* } */
 
-.page {
+/* .page { */
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+}
+
+main {
+    flex-grow: 1;
 }

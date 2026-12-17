@@ -1,4 +1,6 @@
-.footer {
+footer {
     background-color: dimgray;
     min-height: 30vh;
+    flex-grow: 0;
+    flex-shrink: 0;
 }
