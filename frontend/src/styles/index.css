@@ -11,6 +11,8 @@ body {
     min-height: 100vh;
     padding: 0;
     margin: 0;
+    background-color: var(--base-clr);
+    color: var(--accent-11-clr)
 }
 
 #root {
@@ -57,12 +59,11 @@ main {
 /* 2. Градиентный слой (средний слой) */
 #wrapper_video::after {
     content: "";
-    /* Сверху полностью прозрачный, к низу уходит в плотный чёрный */
     background: linear-gradient(
       to bottom,
-      rgba(0, 0, 0, 58%) 0%,      /* 0% высоты: полностью прозрачно */
-      rgba(0, 0, 0, 78%) 50%,   /* 50% высоты: лёгкое затемнение */
-      rgba(0, 0, 0, 100%) 100%  /* 100% высоты (низ): почти сплошной чёрный */
+        color-mix(in srgb, var(--dark-base-clr) 48%, transparent) 0%,
+        color-mix(in srgb, var(--dark-base-clr) 68%, transparent) 50%,
+        color-mix(in srgb, var(--dark-base-clr) 100%, transparent) 100%
     );
     z-index: 1;
     pointer-events: none;       /* Чтобы градиент не мешал выделять текст или кликать */
