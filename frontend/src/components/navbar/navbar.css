@@ -1,0 +1,22 @@
+nav {
+    flex-grow: 0;
+    flex-shrink: 0;
+	padding: 20px 0;
+	/* background-color: var(--nav-bg);
+	border-bottom: 1px solid var(--nav-border);
+	color: var(--nav-text); */
+	letter-spacing: normal;
+}
+
+.nav__link-active * {
+    color: blue;
+    stroke: blue;
+}
+
+.nav__link {
+    color: tomato;
+    stroke: tomato;
+}
+
+/* .mode-icon {
+} */
