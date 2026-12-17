@@ -3,6 +3,7 @@ import CaseCard from "@/components/case/Card"
 function CasesPage() {
     return (
         <main>
+            <title>Лудка кейсов</title>
             <h1>Ограниченные кейсы</h1>
             <div className="case_card-grid">
                 {Array.from({length: 10}, (_, i) => (

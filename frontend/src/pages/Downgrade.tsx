@@ -5,6 +5,7 @@ function DowngradePage() {
 
     return (
         <main>
+            <title>Даунгрейд</title>
             <h1>Даунгрейд</h1>
             <div className="row-flex">
                 <div className="item_selector">
