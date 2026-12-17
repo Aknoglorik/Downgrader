@@ -10,6 +10,7 @@ import OpenCasePage from '@/pages/Case'
 import DowngradePage from '@/pages/Downgrade'
 import AboutPage from '@/pages/About'
 import FAQPage from '@/pages/FAQ'
+import InventoryPage from '@/pages/Inventory'
 
 import '@/styles/index.css'
 
@@ -29,7 +30,7 @@ createRoot(document.getElementById('root')!).render(
                 <Route path='/about' element={ <DefaultPage page={ <AboutPage /> } /> }/>
 
                 {/* user pages */}
-                <Route path='/inventory' element={ <h1>Inventory</h1> }/>
+                <Route path='/inventory' element={ <InventoryPage /> }/>
 
                 {/* user pages */}
                 <Route path='*' element={ <h1>404 Page not found</h1> }/>
