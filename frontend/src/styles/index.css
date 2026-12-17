@@ -28,3 +28,74 @@ main {
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 20px;
 }
+
+
+#wrapper_video {
+    display: grid;
+    width: 100%;
+    overflow: hidden;
+    background-color: #000;
+}
+
+/* Помещаем картинку, градиент (::after) и контент в одну ячейку */
+#background_video,
+#wrapper_video::after,
+#wrapper_video__content {
+    grid-area: 1 / 1;
+}
+
+/* 1. Картинка (нижний слой) */
+#background_video {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* 2. Градиентный слой (средний слой) */
+#wrapper_video::after {
+    content: "";
+    /* Сверху полностью прозрачный, к низу уходит в плотный чёрный */
+    background: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 58%) 0%,      /* 0% высоты: полностью прозрачно */
+      rgba(0, 0, 0, 78%) 50%,   /* 50% высоты: лёгкое затемнение */
+      rgba(0, 0, 0, 100%) 100%  /* 100% высоты (низ): почти сплошной чёрный */
+    );
+    z-index: 1;
+    pointer-events: none;       /* Чтобы градиент не мешал выделять текст или кликать */
+}
+
+/* 3. Контент (верхний слой) */
+#wrapper_video__content {
+    position: relative;
+    z-index: 2;                 /* Поднимаем выше градиента */
+    padding: 20px;
+    color: #fff;                /* Белый текст для контраста */
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+#big_btn {
+    border: 5px solid red;
+    border-radius: 5px;
+    color: white;
+    background-color: tomato;
+    min-width: 200px;
+    min-height: 100px;
+    display: inline-flex;   /* Или display: flex, если ссылка на всю ширину */
+    align-items: center;    /* Центрирует текст строго по вертикали */
+    justify-content: center;/* Центрирует по горизонтали (опционально) */
+    padding: 0 20px;        /* Внутренние отступы по бокам */
+    text-decoration: none;
+}
+
+#big_btn:hover {
+    background-color: red;
+}
