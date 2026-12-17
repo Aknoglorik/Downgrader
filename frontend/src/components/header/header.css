@@ -1,0 +1,6 @@
+header {
+    background-color: cornflowerblue;
+    min-height: 5vh;
+    flex-grow: 0;
+    flex-shrink: 0;
+}
