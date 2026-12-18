@@ -1,3 +1,4 @@
+import Item from "./Item";
 import ItemGrid from "./ItemGrid";
 import './inventory.css'
 
@@ -12,7 +13,15 @@ function Inventory() {
     }
 
     return (
-        <ItemGrid items={Array.from({length: 10}, (_, i) => `UMP${i}`)} />
+        <ItemGrid>
+            <Item item={{
+                skin_name: 'AAA',
+                item_type:'weapon',
+                rarity: "MilSpecGrade",
+                price: 0,
+                chance: 10,
+            }}/>
+        </ItemGrid>
     )
 }
 

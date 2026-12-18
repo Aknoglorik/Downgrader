@@ -1,16 +1,16 @@
-import Item from "./Item";
+import type React from "react";
 
 
 interface ItemGridProps {
-    items: string[]
+    children: React.ReactNode[] | React.ReactNode
 } 
 
 
-function ItemGrid({items}: ItemGridProps) {
+function ItemGrid({children}: ItemGridProps) {
 
     return (
         <div className="item-grid">
-            {Array.from(items, (name) => <Item name={name}/>)}
+            {children}
         </div>
     )
 }
