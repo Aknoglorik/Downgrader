@@ -3,7 +3,7 @@ import { NavLink } from "react-router"
 
 function HomePage() {
     return (
-        <main>
+        <main className="main-padding-less">
             <div id="home-page-container">
                 <title>Домой уолтер</title>
                 <div id="wrapper_video">
@@ -12,7 +12,11 @@ function HomePage() {
                         <NavLink to="/case" id="big_btn">Въебать все</NavLink>
                     </div>
                 </div>
-                <div className="y-spacer"></div>
+                <div className="y-spacer">
+                    <h2>Кто мы такие</h2>
+                    <p>Мы команда разработчиков проекта Downgrader</p>
+
+                </div>
             </div>
         </main>
     )

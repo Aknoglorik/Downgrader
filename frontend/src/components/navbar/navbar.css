@@ -1,7 +1,7 @@
 nav {
     flex-grow: 0;
     flex-shrink: 0;
-	padding: 20px 0;
+	padding: var(--padding-base);
 	/* background-color: var(--nav-bg);
 	border-bottom: 1px solid var(--nav-border);
 	color: var(--nav-text); */
