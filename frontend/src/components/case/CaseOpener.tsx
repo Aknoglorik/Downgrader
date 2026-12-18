@@ -1,35 +1,19 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef } from 'react';
+import { RarityColor } from '@/components/inventory/Item';
+import type { CaseItem } from '@/components/inventory/Item';
+
 import './casecard.css';
 
 
-const RarityColor = {
-    ConsumerGrade: '#ffffff',
-    IndustrialGrade: '#62c5fb',
-    MilSpecGrade: '#4b69ff',
-    Restricted: '#8847ff',
-    Classified: '#d32ce6',
-    Covert: '#eb4b4b',
-    ExceedinglyRare: '#ebc84b'
-} as const;
-
-type Rarity = keyof typeof RarityColor;
-
-interface CaseItem {
-    skin_name: string
-    item_type: string
-    rarity: Rarity
-    price: number
-    chance: number
-}
-
-interface CaseOut {
+export interface CaseOut {
     name: string
     price: number
     items: CaseItem[]
 }
 
 interface CaseOpenerProps {
-    case_url: string
+    isLoading: boolean
+    caseInfo: CaseOut | null
 }
 
 
@@ -109,9 +93,9 @@ function WinnerItemPlacement({item, openBtn, onSellClick}: {item: CaseItem, open
 }
 
 
-export default function CaseOpener({case_url}: CaseOpenerProps) {
-    const [isLoading, setIsLoading] = useState(true);
-    const [caseInfo, setCaseInfo] = useState<CaseOut | null>(null);
+export default function CaseOpener({isLoading, caseInfo}: CaseOpenerProps) {
+
+    if (isLoading || !caseInfo) return null;
 
     const [tape, setTape] = useState<CaseItem[]>([]);
     const [isSpinning, setIsSpinning] = useState(false);
@@ -122,35 +106,8 @@ export default function CaseOpener({case_url}: CaseOpenerProps) {
 
     const containerRef = useRef<HTMLDivElement>(null);
 
-    useEffect(() => {
-        fetch(case_url)
-            .then((res) => {
-                if (!res.ok) throw new Error('Ошибка сети');
-                return res.json();
-            })
-            .then((data) => {
-                setCaseInfo(data);
-                setIsLoading(false);
-            })
-            .catch((_) => {
-                setCaseInfo({
-                    name: '404 case',
-                    price: 67,
-                    items: [
-                        {skin_name: '6', item_type: 'knife', rarity: "Covert", price: 10, chance: 50},
-                        {skin_name: '7', item_type: 'knife', rarity: "Covert", price: 10, chance: 50},
-                    ]
-                });
-                setIsLoading(false);
-            });
-    }, []);
-
-    if (isLoading || !caseInfo) return null;
-
-    const case_info: CaseOut = caseInfo;
-
     if (tape.length < 1)
-        setTape(Array.from({ length: TOTAL_CARDS }, () => getRandomItem(case_info.items)));
+        setTape(Array.from({ length: TOTAL_CARDS }, () => getRandomItem(caseInfo.items)));
 
     const handleOpenCase = async () => {
         if (isSpinning) return;
@@ -160,9 +117,9 @@ export default function CaseOpener({case_url}: CaseOpenerProps) {
         setTransitionDuration(0);
         setTranslateX(0);
 
-        const winningItem = getRandomItem(case_info.items);
+        const winningItem = getRandomItem(caseInfo.items);
         if (winner) {
-            const newTape = Array.from({ length: TOTAL_CARDS }, () => getRandomItem(case_info.items));
+            const newTape = Array.from({ length: TOTAL_CARDS }, () => getRandomItem(caseInfo.items));
             newTape[WINNER_INDEX] = winningItem;
             setTape(newTape);
         } else {
