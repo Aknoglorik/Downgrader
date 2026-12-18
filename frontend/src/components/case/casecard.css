@@ -19,3 +19,145 @@
 .case_card__image {
     min-height: 120px;
 }
+
+.case-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 40px 20px;
+}
+
+.roulette-container {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    height: 180px;
+    background-color: var(--dark-base-clr);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.8);
+    border: 1px solid #2c3144;
+    display: flex;
+    align-items: center;
+    animation: fadeIn 0.4s ease-out;
+}
+
+/* Затемнение по краям рулетки для эффекта глубины */
+.roulette-container::before,
+.roulette-container::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 100px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.roulette-container::before {
+    left: 0;
+    background: linear-gradient(to right, #1a1d29, transparent);
+}
+
+.roulette-container::after {
+    right: 0;
+    background: linear-gradient(to left, #1a1d29, transparent);
+}
+
+/* Желтая линия по центру */
+.center-marker {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background-color: #f5b041;
+    transform: translateX(-50%);
+    z-index: 3;
+    box-shadow: 0 0 10px #f5b041;
+}
+
+.roulette-tape {
+    display: flex;
+    align-items: center;
+    will-change: transform; /* Оптимизация для плавности 60 FPS */
+}
+
+.roulette-card {
+    position: relative;
+    flex-shrink: 0;
+    height: 140px;
+    background-color: #242838;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 10px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.card-glow {
+    position: absolute;
+    bottom: -20px;
+    width: 80px;
+    height: 40px;
+    filter: blur(20px);
+    opacity: 0.5;
+}
+
+.card-name {
+    position: relative;
+    z-index: 1;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.winner-banner__buttons-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.open-btn {
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+    border-radius: 22px;
+    color: var(--accent-11-clr);
+    background-color: var(--accent-2-clr);
+    padding: 15px 32px;
+    height: unset;
+    display: inline-flex;   /* Или display: flex, если ссылка на всю ширину */
+    align-items: center;    /* Центрирует текст строго по вертикали */
+    justify-content: center;/* Центрирует по горизонтали (опционально) */
+    text-decoration: none;
+    font-size: 22px;
+
+}
+
+.open-btn:hover:not(:disabled) {
+    opacity: 0.9;
+}
+
+.open-btn:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.open-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.winner-banner {
+    padding: 16px 32px;
+    animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
