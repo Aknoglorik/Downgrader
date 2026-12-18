@@ -41,7 +41,7 @@ main {
 #home-page-container {
   display: flex;
   flex-direction: column;
-  min-height: calc(100dvh - 35vh); /* Вся секция минимум на весь экран */
+  min-height: calc(100dvh - var(--footer-min-height)); /* Вся секция минимум на весь экран */
 }
 
 #wrapper_video {

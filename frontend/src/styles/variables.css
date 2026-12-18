@@ -17,6 +17,6 @@
   --accent-22-clr: #998e91;
 
   --footer-min-height: 30vh;
-  --header-min-height: 30vh;
-  --padding-base: 16px;
+  --header-min-height: 5vh;
+  /* --padding-base: 16px; */
 }

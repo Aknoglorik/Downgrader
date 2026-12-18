@@ -1,6 +1,6 @@
 footer {
     background-color: dimgray;
-    min-height: 30vh;
+    min-height: var(--footer-min-height);
     flex-grow: 0;
     flex-shrink: 0;
     background-color: var(--dark-base-clr);

@@ -1,6 +1,6 @@
 header {
     background-color: cornflowerblue;
-    min-height: 5vh;
+    min-height: var(--header-min-height);
     flex-grow: 0;
     flex-shrink: 0;
     background-color: var(--light-base-clr);
