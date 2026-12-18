@@ -1,0 +1,117 @@
+from datetime import date
+from decimal import Decimal
+from typing import Literal, Optional
+
+from pydantic import BaseModel, Field
+
+
+# ---------- Общие ----------
+
+class ItemMetadata(BaseModel):
+    skin_float: float
+    skin_float_name: str
+    price: Decimal
+    is_souvenir: bool = False
+    collection_name: Optional[str] = None
+
+
+class ItemInstanceOut(BaseModel):
+    id: int
+    template_id: int
+    skin_name: str
+    item_type: str
+    rarity: str
+    metadata: ItemMetadata
+
+    class Config:
+        from_attributes = True
+
+
+# ---------- Auth / User ----------
+
+class LoginRequest(BaseModel):
+    steam_url: str = Field(..., min_length=1)
+
+
+class LoginResponse(BaseModel):
+    user_id: int
+    name: str
+    balance: Decimal
+
+
+class UserOut(BaseModel):
+    id: int
+    name: str
+    balance: Decimal
+    steam_account_url: str
+    registration_date: date
+
+    class Config:
+        from_attributes = True
+
+
+# ---------- Inventory ----------
+
+class InventoryOut(BaseModel):
+    skins: list[ItemInstanceOut]
+
+
+class SellRequest(BaseModel):
+    skin_ids: list[int] = Field(..., min_length=1)
+
+
+class SellResponse(BaseModel):
+    balance: Decimal
+    sold: list[ItemInstanceOut]
+
+
+# ---------- Cases ----------
+
+class CaseItem(BaseModel):
+    skin_name: str
+    item_type: str
+    rarity: str
+    price: Decimal
+    chance: float
+
+
+class CaseOut(BaseModel):
+    name: str
+    price: Decimal
+    items: list[CaseItem]
+
+
+class CasesListOut(BaseModel):
+    list: list[CaseOut]
+
+
+class OpenCaseRequest(BaseModel):
+    how_many: int = Field(..., ge=1, le=10)
+    case_type: str
+
+
+class OpenCaseResponse(BaseModel):
+    skins: list[ItemInstanceOut]
+
+
+# ---------- Downgrade ----------
+
+class DowngradeRequest(BaseModel):
+    skin_ids: list[int] = Field(..., min_length=1)
+
+
+class DowngradeResponse(BaseModel):
+    result: Literal["win", "lose"]
+    skin_instance_id: Optional[int] = None
+
+
+# ---------- Credit ----------
+
+class CreditRequest(BaseModel):
+    amount: int = Field(..., gt=0)
+    promo_code: Optional[str] = None
+
+
+class CreditResponse(BaseModel):
+    result: Literal["approved", "denied"]
+    balance: Decimal

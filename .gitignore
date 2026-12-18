@@ -6,6 +6,8 @@ _hide_*
 *.example
 .venv/
 venv/
+.myvenv/
+myvenv/
 .vscode/
 .mypy_cache/
 
