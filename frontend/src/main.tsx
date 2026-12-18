@@ -23,7 +23,7 @@ createRoot(document.getElementById('root')!).render(
             <Routes>
 
                 {/* site pages */}
-                <Route path='/' element={ <DefaultPage use_nav={false} page={ <HomePage /> } /> }/>
+                <Route path='/' element={ <DefaultPage page={ <HomePage /> } use_header={false} /> }/>
                 <Route path='/case' element={ <DefaultPage page={ <CasesPage /> } /> }/>
                 <Route path='/case/:name' element={ <DefaultPage page={ <OpenCasePage /> } /> }/>
                 <Route path='/downgrade' element={ <DefaultPage page={ <DowngradePage /> } /> }/>
