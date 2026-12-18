@@ -1,8 +1,27 @@
 header {
-    background-color: cornflowerblue;
     min-height: var(--header-min-height);
     flex-grow: 0;
     flex-shrink: 0;
     background-color: var(--light-base-clr);
     padding: var(--padding-base);
+    border-bottom: 1px solid #eaeaea;
+    display: flex;
+    justify-content: space-between;
+    width: 100vw;
+    align-items: center;
+}
+
+.cta-btn {
+    padding: 10px 20px;
+    background-color: #111111;
+    color: #ffffff;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 4px; /* легкое техническое скругление, можно поставить 0px для строгих углов */
+    transition: background-color 0.15s ease;
+}
+
+.cta-btn:hover {
+    background-color: #333333;
 }

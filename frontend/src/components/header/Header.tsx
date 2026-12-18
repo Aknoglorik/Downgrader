@@ -13,19 +13,28 @@ function Header() {
         setLogged(false);
     }
 
+    const active_link_class = "nav__link-active";
+    const default_link_class = "nav__link";
+
     return (
         <header>
-            <NavBar />
+            <NavLink to='/' className={default_link_class}>
+                LOGO
+            </NavLink>
+
+            <NavBar active={active_link_class} default_={default_link_class} />
+
             {
                 logged?
                 <button onClick={onBtnClicked}>
                     Войти через стим
-                    <SteamIcon className="mode-icon" width="20" height="20"/>
+                    <SteamIcon className="cta-btn" width="20" height="20"/>
                 </button> :
-                <NavLink to='/inventory'>
+                <NavLink to='/inventory' className={ ({isActive}) => isActive? active_link_class : default_link_class }>
                     Инвентарь
                 </NavLink>
             }
+
         </header>
     )
 }

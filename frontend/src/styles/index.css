@@ -124,8 +124,6 @@ main {
     background-color: var(--accent-2-clr);
     padding: 15px 32px;
     height: unset;
-    /* min-width: 200px; */
-    /* min-height: 100px; */
     display: inline-flex;   /* Или display: flex, если ссылка на всю ширину */
     align-items: center;    /* Центрирует текст строго по вертикали */
     justify-content: center;/* Центрирует по горизонтали (опционально) */
