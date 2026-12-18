@@ -17,6 +17,10 @@ body {
     color: var(--accent-11-clr);
 }
 
+h1, h2, h3, h4, h5{
+    color: var(--accent-1-clr);
+}
+
 #root {
     min-height: 100vh;
     display: flex;
@@ -30,6 +34,19 @@ main {
 
 .main-padding-less {
     padding: 0px;
+}
+
+.padding-to-center {
+    padding: 10vw;
+    max-width: 80vw;
+}
+
+.text-accent2 {
+    color: var(--accent-22-clr);
+}
+
+.text-upper {
+    text-transform: uppercase;
 }
 
 .case_card-grid {
@@ -103,7 +120,7 @@ main {
 
 #big_btn {
     border-radius: 22px;
-    color: var(--accent-1-clr);
+    color: var(--accent-11-clr);
     background-color: var(--accent-2-clr);
     padding: 15px 32px;
     height: unset;
@@ -114,6 +131,7 @@ main {
     justify-content: center;/* Центрирует по горизонтали (опционально) */
     text-decoration: none;
     font-size: 22px;
+    opacity: 75%;
 }
 
 #big_btn:hover {
