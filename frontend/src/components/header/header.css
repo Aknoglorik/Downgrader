@@ -4,24 +4,36 @@ header {
     flex-shrink: 0;
     background-color: var(--light-base-clr);
     padding: var(--padding-base);
+    padding-right: calc(var(--padding-base) + 10px);
     border-bottom: 1px solid #eaeaea;
     display: flex;
-    justify-content: space-between;
+    gap: 36px;
     width: 100vw;
     align-items: center;
 }
 
+header > :last-child {
+    margin-left: auto;
+}
+
 .cta-btn {
-    padding: 10px 20px;
-    background-color: #111111;
-    color: #ffffff;
-    font-size: 0.875rem;
-    font-weight: 500;
+    border-radius: 22px;
+    color: var(--accent-11-clr);
+    background-color: var(--accent-2-clr);
+    padding: 5px;
+    height: unset;
+    display: inline-flex;   /* Или display: flex, если ссылка на всю ширину */
+    gap: 3px;
+    align-items: center;    /* Центрирует текст строго по вертикали */
+    justify-content: center;/* Центрирует по горизонтали (опционально) */
     text-decoration: none;
-    border-radius: 4px; /* легкое техническое скругление, можно поставить 0px для строгих углов */
-    transition: background-color 0.15s ease;
 }
 
 .cta-btn:hover {
-    background-color: #333333;
+    background-color: var(--accent-21-clr);
+    opacity: 100%;
+}
+
+#steam-logo {
+    color: black;
 }

@@ -26,9 +26,9 @@ function Header() {
 
             {
                 logged?
-                <button onClick={onBtnClicked}>
-                    Войти через стим
-                    <SteamIcon className="cta-btn" width="20" height="20"/>
+                <button className="cta-btn" onClick={onBtnClicked}>
+                    <span>Войти через стим   </span>
+                    <SteamIcon id="steam-logo" width="20" height="20"/>
                 </button> :
                 <NavLink to='/inventory' className={ ({isActive}) => isActive? active_link_class : default_link_class }>
                     Инвентарь
