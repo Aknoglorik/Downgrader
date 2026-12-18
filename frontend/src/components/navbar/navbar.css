@@ -4,7 +4,6 @@ nav {
 	letter-spacing: normal;
     display: flex;
     gap: 36px;
-    min-width: none;
 }
 
 .nav__link-active {
