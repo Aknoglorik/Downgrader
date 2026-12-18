@@ -1,7 +1,7 @@
 .case_card {
     display: flex;
     flex-direction: column;
-    padding: 16px;
+    padding: var(--padding-base);
     min-width: 25px;
     min-height: 60px;
     border: 1px solid black;

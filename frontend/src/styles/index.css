@@ -25,6 +25,11 @@ body {
 
 main {
     flex-grow: 1;
+    padding: var(--padding-base);
+}
+
+.main-padding-less {
+    padding: 0px;
 }
 
 .case_card-grid {
@@ -36,6 +41,7 @@ main {
 .y-spacer {
     flex: 1;
     background-color: var(--dark-base-clr);
+    padding: var(--padding-base);
 }
 
 #home-page-container {
@@ -85,7 +91,7 @@ main {
 #wrapper_video__content {
     position: relative;
     z-index: 2;                 /* Поднимаем выше градиента */
-    padding: 20px;
+    padding: var(--padding-base);
     color: #fff;                /* Белый текст для контраста */
     
     display: flex;

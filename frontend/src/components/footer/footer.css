@@ -4,4 +4,5 @@ footer {
     flex-grow: 0;
     flex-shrink: 0;
     background-color: var(--dark-base-clr);
+    padding: var(--padding-base);
 }

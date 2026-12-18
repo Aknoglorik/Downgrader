@@ -4,4 +4,5 @@ header {
     flex-grow: 0;
     flex-shrink: 0;
     background-color: var(--light-base-clr);
+    padding: var(--padding-base);
 }
