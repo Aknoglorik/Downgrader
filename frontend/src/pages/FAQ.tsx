@@ -17,7 +17,7 @@ function FAQPage() {
             <p>Наши поставщики отзываются о себе как о "Ебырь. Пекарь. И Аптекарь". Думаю они профессионалы своего дела</p>
             <p>Место юр. лица:</p>
             <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d37149.07532838687!2d42.80150962578538!3d54.41320403997545!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x41463bd0b7feaf79%3A0x81d699d6d0addbec!2z0K_QstCw0YEsINCg0LXRgdC_LiDQnNC-0YDQtNC-0LLQuNGPLCDQoNC-0YHRgdC40Y8sIDQzMTE2MA!5e0!3m2!1sru!2suk!4v1797601606302!5m2!1sru!2suk"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d245.91988336009558!2d42.85383033373652!3d54.41949413259896!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x41463bd886b56609%3A0xa58ba5a4cd62d5f4!2z0JvQtdGB0L3QsNGPINGD0LsuLCAyLCDQr9Cy0LDRgSwg0KDQtdGB0L8uINCc0L7RgNC00L7QstC40Y8sINCg0L7RgdGB0LjRjywgNDMxMTYw!5e1!3m2!1sru!2suk!4v1797610196439!5m2!1sru!2suk"
                 width="600"
                 height="450"
                 style={{border :0}}
