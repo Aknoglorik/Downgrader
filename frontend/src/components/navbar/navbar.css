@@ -1,22 +1,29 @@
 nav {
     flex-grow: 0;
     flex-shrink: 0;
-	padding: var(--padding-base);
-	/* background-color: var(--nav-bg);
-	border-bottom: 1px solid var(--nav-border);
-	color: var(--nav-text); */
 	letter-spacing: normal;
+    display: flex;
+    gap: 36px;
+    min-width: none;
 }
 
-.nav__link-active * {
-    color: blue;
-    stroke: blue;
+.nav__link-active {
+    color: var(--accent-2-clr);
+    stroke: var(--accent-2-clr);
+    text-decoration: none;
+    text-decoration: none;
+    display: flex;
 }
 
 .nav__link {
-    color: tomato;
-    stroke: tomato;
+    color: var(--accent-1-clr);
+    stroke: var(--accent-1-clr);
+    /* font-weight: 800; */
+    text-decoration: none;
+    /* transition: color 0.15s ease; */
+    display: flex;
 }
 
-/* .mode-icon {
-} */
+.nav__links:hover {
+    color: #111111;
+}

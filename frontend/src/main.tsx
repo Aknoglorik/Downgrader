@@ -23,7 +23,7 @@ createRoot(document.getElementById('root')!).render(
             <Routes>
 
                 {/* site pages */}
-                <Route path='/' element={ <DefaultPage page={ <HomePage /> } use_header={true} /> }/>
+                <Route path='/' element={ <DefaultPage page={ <HomePage /> } /> }/>
                 <Route path='/case' element={ <DefaultPage page={ <CasesPage /> } /> }/>
                 <Route path='/case/:name' element={ <DefaultPage page={ <OpenCasePage /> } /> }/>
                 <Route path='/downgrade' element={ <DefaultPage page={ <DowngradePage /> } /> }/>
@@ -32,7 +32,7 @@ createRoot(document.getElementById('root')!).render(
                 <Route path='/about' element={ <DefaultPage page={ <AboutPage /> } /> }/>
 
                 {/* user pages */}
-                <Route path='/inventory' element={ <InventoryPage /> }/>
+                <Route path='/inventory' element={ <DefaultPage page={ <InventoryPage /> } /> }/>
 
                 {/* user pages */}
                 <Route path='*' element={ <h1>404 Page not found</h1> }/>
