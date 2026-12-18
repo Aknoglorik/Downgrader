@@ -8,6 +8,8 @@ function OpenCasePage() {
         <main>
             <title>{`Кейсик #${name}`}</title>
             <h1>Кейсик #{name}</h1>
+            <img style={{border: "1px solid black", width: "80vw", height: "40vh"}} />
+            
         </main>
     )
 }
