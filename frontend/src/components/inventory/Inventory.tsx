@@ -1,4 +1,4 @@
-import Item from "./Item";
+import ItemGrid from "./ItemGrid";
 import './inventory.css'
 
 
@@ -12,9 +12,7 @@ function Inventory() {
     }
 
     return (
-        <div className="item-grid">
-            {Array.from({length: 10}, (_, i) => <Item name={`UMP${i}`}/>)}
-        </div>
+        <ItemGrid items={Array.from({length: 10}, (_, i) => `UMP${i}`)} />
     )
 }
 
