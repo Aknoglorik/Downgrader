@@ -12,7 +12,8 @@ interface CardProps {
 function Card({id}: CardProps) {
     return (
         <NavLink className="case_card" to={`/case/${id}`}>
-            Кейс {id}
+            <img className="case_card__image" style={{border: "1px solid black", width: "100%", height: "100%"}} />
+            <span>Кейс {id}</span>
         </NavLink>
     )
 }

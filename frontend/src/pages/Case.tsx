@@ -8,8 +8,10 @@ function OpenCasePage() {
     return (
         <main>
             <title>{`Кейсик #${name}`}</title>
-            <h1>Кейсик #{name}</h1>
-            <img style={{border: "1px solid black", width: "80vw", height: "40vh"}} />
+            <div id="case-big-logo">
+                <h1>Кейсик #{name}</h1>
+                <img style={{border: "1px solid black", width: "80vw", height: "40vh"}} />
+            </div>
             <ItemGrid items={Array.from({length: 30}, (_, i) => `Крутой скин №${i}`)}/>
         </main>
     )

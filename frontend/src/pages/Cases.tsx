@@ -1,21 +1,24 @@
 import CaseCard from "@/components/case/Card"
+import CaseCardGrid from "@/components/case/Grid"
 
 function CasesPage() {
     return (
         <main>
             <title>Лудка кейсов</title>
+
             <h1>Ограниченные кейсы</h1>
-            <div className="case_card-grid">
+            <CaseCardGrid>
                 {Array.from({length: 10}, (_, i) => (
                     <CaseCard key={i} id={i.toString()}/>
                 ))}
-            </div>
+            </CaseCardGrid>
+
             <h1>Обычные кейсы</h1>
-            <div className="case_card-grid">
+            <CaseCardGrid>
                 {Array.from({length: 10}, (_, i) => (
                     <CaseCard key={i} id={i.toString()}/>
                 ))}
-            </div>
+            </CaseCardGrid>
         </main>
     )
 }
