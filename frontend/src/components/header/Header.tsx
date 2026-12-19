@@ -12,12 +12,12 @@ function Header() {
 
     function onBtnClicked(_: React.MouseEvent<HTMLButtonElement>) {
         setUserId(1)
-        setLogged(false);
+        setLogged(true);
     }
 
     function onExit(_: React.MouseEvent<HTMLButtonElement>) {
         setUserId(null)
-        setLogged(true);
+        setLogged(false);
     }
 
     const active_link_class = "nav__link-active";
@@ -32,7 +32,7 @@ function Header() {
             <NavBar active={active_link_class} default_={default_link_class} />
 
             {
-                logged
+                !logged
                     ? <button className="cta-btn" onClick={onBtnClicked}>
                             <span>Войти через стим   </span>
                             <SteamIcon id="steam-logo" width="20" height="20"/>
