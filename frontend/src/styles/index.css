@@ -49,10 +49,24 @@ main {
     text-transform: uppercase;
 }
 
+.y-spacer #big_btn {
+    margin-top: 10vh;
+}
+
+.y-spacer h1, h2 {
+    margin-top: 144px;
+}
+
 .y-spacer {
-    flex: 1;
-    background-color: var(--dark-base-clr);
     padding: var(--padding-base);
+    padding-top: 30vh;
+    padding-bottom: 25vh;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--dark-base-clr);
+    align-items: center;
+    text-align: center;
 }
 
 #home-page-container {

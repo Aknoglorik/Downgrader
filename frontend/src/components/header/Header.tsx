@@ -26,7 +26,7 @@ function Header() {
     return (
         <header>
             <NavLink to='/' className={default_link_class}>
-                LOGO
+                <img src='logo.png' className='logo'/>
             </NavLink>
 
             <NavBar active={active_link_class} default_={default_link_class} />
