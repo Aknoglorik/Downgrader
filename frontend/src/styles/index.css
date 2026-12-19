@@ -140,3 +140,24 @@ main {
     display: flex;
     width: fit-content;
 }
+
+table {
+    border-collapse: collapse;
+    border-spacing: 12px 8px;
+    width: 100%
+}
+
+th, td {
+    padding: 10px 14px;
+    border: none;
+}
+
+
+tbody tr:not(.subhead):nth-child(even) {
+    background-color: var(--dark-base-clr);
+}
+
+tr.subhead td {
+    padding-top: 40px;
+    font-weight: bold;
+}
