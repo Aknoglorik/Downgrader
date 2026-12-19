@@ -6,6 +6,28 @@ import httpx
 STEAM_INVENTORY_URL = "https://steamcommunity.com/inventory/{steam_id}/730/2"
 STEAM_XML_URL = "https://steamcommunity.com/id/{vanity}/?xml=1"
 
+HEADERS = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
+
+
+def _tag_value(desc: dict, category: str) -> str | None:
+    for t in desc.get("tags") or []:
+        if t.get("category") == category:
+            return t.get("localized_tag_name")
+    return None
+
+
+def _strip_exterior(name: str) -> str:
+    # "MAC-10 | Storm Camo (Field-Tested)" -> "MAC-10 | Storm Camo"
+    return re.sub(r"\s*\((Factory New|Minimal Wear|Field-Tested|Well-Worn|Battle-Scarred)\)\s*$", "", name)
+
+
+def _asset_key(d: dict) -> tuple[str, str]:
+    return (
+        str(d.get("classid", "")),
+        str(d.get("instanceid", "0") or "0"),
+    )
+
+
 # Дефолтный инвентарь, если Steam недоступен / инвентарь закрыт
 DEFAULT_INVENTORY: list[dict[str, Any]] = [
     {
@@ -47,6 +69,82 @@ DEFAULT_INVENTORY: list[dict[str, Any]] = [
 ]
 
 
+async def fetch_steam_inventory(steam_id: str) -> list[dict[str, Any]]:
+    url = STEAM_INVENTORY_URL.format(steam_id=steam_id)
+    try:
+        async with httpx.AsyncClient(
+            timeout=10, headers=HEADERS, follow_redirects=True
+        ) as client:
+            resp = await client.get(url, params={"l": "english", "count": 500})
+            print(f"[steam] status={resp.status_code}")
+            if resp.status_code != 200:
+                print(f"[steam] non-200: {resp.text[:200]}")
+                return list(DEFAULT_INVENTORY)
+            data = resp.json()
+    except Exception as e:
+        print(f"[steam] exception: {e!r}")
+        return list(DEFAULT_INVENTORY)
+
+    assets = data.get("assets") or []
+    descriptions = data.get("descriptions") or []
+    props_by_asset = {
+        str(p.get("assetid")): {pp.get("name"): pp for pp in (p.get("asset_properties") or [])}
+        for p in (data.get("asset_properties") or [])
+    }
+
+    print(f"[steam] assets={len(assets)}, descriptions={len(descriptions)}")
+    if not assets or not descriptions:
+        return list(DEFAULT_INVENTORY)
+
+    desc_by_key = {_asset_key(d): d for d in descriptions}
+
+    result: list[dict[str, Any]] = []
+    for asset in assets:
+        desc = desc_by_key.get(_asset_key(asset))
+        if not desc:
+            continue
+
+        asset_id = str(asset.get("assetid"))
+        props = props_by_asset.get(asset_id, {})
+
+        # имя без экстерьера
+        raw_name = desc.get("market_name") or desc.get("name") or "Unknown"
+        skin_name = _strip_exterior(raw_name)
+
+        # weapon из tags
+        item_type = _tag_value(desc, "Weapon") or desc.get("type") or "Unknown"
+        rarity = _tag_value(desc, "Rarity") or "Unknown"
+        exterior = _tag_value(desc, "Exterior") or "Unknown"
+        collection = _tag_value(desc, "ItemSet")
+
+        # float из asset_properties
+        wear_prop = props.get("Wear Rating")
+        skin_float = 0.0
+        if wear_prop and "float_value" in wear_prop:
+            try:
+                skin_float = float(wear_prop["float_value"])
+            except Exception:
+                pass
+
+        metadata = {
+            "skin_float": skin_float,
+            "skin_float_name": exterior,
+            "price": 5.00,  # заглушка
+            "is_souvenir": "Souvenir" in raw_name,
+            "collection_name": collection,
+        }
+
+        result.append({
+            "skin_name": skin_name,
+            "item_type": item_type,
+            "rarity": rarity,
+            "metadata": metadata,
+        })
+
+    print(f"[steam] parsed={len(result)}")
+    return result or list(DEFAULT_INVENTORY)
+
+
 def parse_steam_url(url: str) -> tuple[str, str]:
     """
     Возвращает (kind, value):
@@ -63,7 +161,6 @@ def parse_steam_url(url: str) -> tuple[str, str]:
     if m:
         return "vanity", m.group(1)
 
-    # Если ввели просто цифры — считаем steam_id
     if url.isdigit():
         return "steam_id", url
 
@@ -74,69 +171,12 @@ async def resolve_steam_id(kind: str, value: str) -> str:
     if kind == "steam_id":
         return value
 
-    # vanity -> steam_id через XML-профиль
-    async with httpx.AsyncClient(timeout=10) as client:
+    async with httpx.AsyncClient(
+        timeout=10, headers=HEADERS, follow_redirects=True
+    ) as client:
         resp = await client.get(STEAM_XML_URL.format(vanity=value))
         resp.raise_for_status()
         m = re.search(r"<steamID64>(\d+)</steamID64>", resp.text)
         if not m:
             raise ValueError("Не удалось получить steam_id из vanity URL")
         return m.group(1)
-
-
-async def fetch_steam_inventory(steam_id: str) -> list[dict[str, Any]]:
-    """
-    Возвращает список предметов в формате, пригодном для создания ItemInstance:
-    [{"skin_name", "item_type", "rarity", "metadata": {...}}, ...]
-    При ошибке / закрытом инвентаре возвращает DEFAULT_INVENTORY.
-    """
-    url = STEAM_INVENTORY_URL.format(steam_id=steam_id)
-    try:
-        async with httpx.AsyncClient(timeout=10) as client:
-            resp = await client.get(url, params={"l": "english", "count": 500})
-            if resp.status_code != 200:
-                return list(DEFAULT_INVENTORY)
-            data = resp.json()
-    except Exception:
-        return list(DEFAULT_INVENTORY)
-
-    assets = data.get("assets") or []
-    descriptions = data.get("descriptions") or []
-    if not assets or not descriptions:
-        return list(DEFAULT_INVENTORY)
-
-    desc_by_key = {
-        (d.get("classid"), d.get("instanceid")): d for d in descriptions
-    }
-
-    result: list[dict[str, Any]] = []
-    for asset in assets:
-        key = (asset.get("classid"), asset.get("instanceid"))
-        desc = desc_by_key.get(key)
-        if not desc:
-            continue
-
-        skin_name = desc.get("market_hash_name") or desc.get("name") or "Unknown"
-        item_type = desc.get("type") or "Unknown"
-        rarity = desc.get("rarity") or "Unknown"
-
-        # В реальном Steam-инвентаре float/price нет — здесь заглушка.
-        # Позже можно подтягивать из датасета/CSFloat, но для лабы хватит.
-        metadata = {
-            "skin_float": 0.10,
-            "skin_float_name": "Minimal Wear",
-            "price": 5.00,
-            "is_souvenir": "Souvenir" in (desc.get("name") or ""),
-            "collection_name": desc.get("collection") or None,
-        }
-
-        result.append(
-            {
-                "skin_name": skin_name,
-                "item_type": item_type,
-                "rarity": rarity,
-                "metadata": metadata,
-            }
-        )
-
-    return result or list(DEFAULT_INVENTORY)

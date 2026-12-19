@@ -14,9 +14,16 @@ router = APIRouter(tags=["downgrade"])
 
 # Простая логика: чем дороже ставка, тем выше шанс победы.
 # Заглушка, потом можно усложнить.
+# Базовый шанс победы
 WIN_CHANCE_BASE = 0.5
 
-
+"""
+найти ставки → посчитать сумму → шанс от суммы → 
+удалить ставки → если проигрыш, вернуть lose; 
+если победа, создать новый инстанс и вернуть win + ID.
+(пока случайный шаблон, цена = половина ставки)
+"""
+# Берем инстансы по ID из ставки
 @router.post("/open-downgrade/", response_model=DowngradeResponse)
 async def open_downgrade(
     payload: DowngradeRequest, db: AsyncSession = Depends(get_db)
@@ -37,25 +44,33 @@ async def open_downgrade(
         Decimal(str((i.metadata_json or {}).get("price", 0))) for i in instances
     )
 
+    # Считаем суммарную стоимость ставки
     # Чем больше ставишь — тем выше шанс (но не выше 0.9)
+    # 100$ - 0,6
+    # 100$ - 0,9
+    # 100$ - 0,9
+    # Зависит от WIN_CHANCE_BASE
     win_chance = min(0.9, WIN_CHANCE_BASE + float(total_value) / 1000.0)
     win = random.random() < win_chance
 
-    # Ставки сгорают в любом случае
+    # Удаляем поставленные инстансы
     await db.execute(
         delete(ItemInstance).where(ItemInstance.id.in_(payload.skin_ids))
     )
 
+    # При поражении коммитим удаление, возвращаем lose, null 
     if not win:
         await db.commit()
         return DowngradeResponse(result="lose", skin_instance_id=None)
 
     # При победе создаём новый инстанс (например, случайный из шаблонов)
-    template_result = await db.execute(select(ItemInstance).limit(1))
+    # t_result = await db.execute(select(ItemInstance).limit(1))
     # Заглушка: берём случайный шаблон из уже существующих, если есть
     # (в идеале — из датасета/кейсов). Пока просто создаём дефолтный.
     from app.models import ItemTemplate
 
+    # Нужно придумать по какой схеме выйгрыш
+    # Пока что берем рандомный или создаем P250 
     t_result = await db.execute(select(ItemTemplate).limit(1))
     template = t_result.scalar_one_or_none()
     if not template:
@@ -66,6 +81,7 @@ async def open_downgrade(
             rarity="Consumer",
         )
 
+    # Создаем инстанс с ценой половины ставки (шиза, но это временно)
     new_instance = ItemInstance(
         template_id=template.id,
         user_id=user.id,

@@ -4,6 +4,8 @@ from dotenv import load_dotenv
 load_dotenv()
 
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite+aiosqlite:///./down_grader.db")
+
+
 CORS_ORIGINS = [
     origin.strip()
     for origin in os.getenv(

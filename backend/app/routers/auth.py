@@ -15,7 +15,7 @@ from app.services.steam import (
 
 router = APIRouter(prefix="/login", tags=["auth"])
 
-
+# Если нет темплейта то создаем
 async def _get_or_create_template(
     db: AsyncSession,
     skin_name: str,
@@ -53,6 +53,7 @@ async def login(payload: LoginRequest, db: AsyncSession = Depends(get_db)):
     result = await db.execute(select(User).limit(1))
     user = result.scalar_one_or_none()
 
+    # Если пользователя нет, то делаем бомжа со 100 рублями
     if user is None:
         user = User(
             name=f"Player_{steam_id[-6:]}",
@@ -68,9 +69,12 @@ async def login(payload: LoginRequest, db: AsyncSession = Depends(get_db)):
         )
         user.steam_account_url = payload.steam_url
         user.name = f"Player_{steam_id[-6:]}"
+        user.balance = Decimal("100.00")
 
+    # Получаем список словарей {skin_name, item_type, rarity, metadata}
     items = await fetch_steam_inventory(steam_id)
 
+    # В этом цикле создаем инстансы
     for item in items:
         template = await _get_or_create_template(
             db=db,
