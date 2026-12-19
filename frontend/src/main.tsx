@@ -11,6 +11,7 @@ import DowngradePage from '@/pages/Downgrade'
 import AboutPage from '@/pages/About'
 import FAQPage from '@/pages/FAQ'
 import InventoryPage from '@/pages/Inventory'
+import CreditPage from '@/pages/Credit'
 
 import '@/styles/variables.css'
 import '@/styles/index.css'
@@ -27,7 +28,7 @@ createRoot(document.getElementById('root')!).render(
                 <Route path='/case' element={ <DefaultPage page={ <CasesPage /> } /> }/>
                 <Route path='/case/:name' element={ <DefaultPage page={ <OpenCasePage /> } /> }/>
                 <Route path='/downgrade' element={ <DefaultPage page={ <DowngradePage /> } /> }/>
-                <Route path='/credits' element={ <DefaultPage page={ <h1>Кретиды</h1> } /> }/>
+                <Route path='/credit' element={ <DefaultPage page={ <CreditPage /> } /> }/>
                 <Route path='/faq' element={ <DefaultPage page={ <FAQPage /> } /> }/>
                 <Route path='/about' element={ <DefaultPage page={ <AboutPage /> } /> }/>
 

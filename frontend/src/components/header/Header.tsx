@@ -1,15 +1,14 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { useProfile } from '../helpers/useProfile';
 import { NavLink } from 'react-router';
 import NavBar from '../navbar/NavBar';
 import SteamIcon from './steam.svg?react'
 
 import './header.css'
-import { useLocalStorage } from '../helpers/useLocalStorage';
 
 
 function Header() {
-    let [userId, setUserId] = useLocalStorage<number | null>('user_id', null);
-    let [logged, setLogged] = useState<boolean>(userId===null);
+    let {logged, setLogged, setUserId, balance} = useProfile();
 
     function onBtnClicked(_: React.MouseEvent<HTMLButtonElement>) {
         setUserId(1)
@@ -41,6 +40,9 @@ function Header() {
                     : <div className='right-side-wrapper'>
                         <NavLink to='/inventory'>
                             <img className='ava' src='/default_image.webp' />
+                        </NavLink>
+                        <NavLink to='/credit' className={default_link_class}>
+                            <span>{balance}₽</span>
                         </NavLink>
                         <button className="cta-btn" onClick={onExit}>
                             <span>Выйти</span>

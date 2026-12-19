@@ -1,13 +1,13 @@
-import { useLocalStorage } from "@/components/helpers/useLocalStorage"
 import { useChosenItems } from "../helpers/useChosenItems";
 // import Item from "./Item";
 import { IItem, type InventoryItem } from "./Item";
 import ItemGrid from "./ItemGrid";
 import './inventory.css'
+import { useProfile } from "../helpers/useProfile";
 
 
 function Inventory({need_choose=false}) {
-    const [userId] = useLocalStorage<number | null>('user_id', null)
+    const { userId } = useProfile()
     const { toggleItem, isChosen } = (need_choose)
         ? useChosenItems()
         : {toggleItem: undefined, isChosen: undefined};

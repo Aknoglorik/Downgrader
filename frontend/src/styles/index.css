@@ -161,3 +161,9 @@ tr.subhead td {
     padding-top: 40px;
     font-weight: bold;
 }
+
+.center-text {
+    text-align: center;
+    width: 100%;
+    margin-bottom: 50px;
+}
