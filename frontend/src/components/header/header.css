@@ -16,6 +16,19 @@ header > :last-child {
     margin-left: auto;
 }
 
+.ava {
+    max-width: var(--header-min-height);
+    aspect-ratio: 1 / 1;
+    border-radius: 100%;
+}
+
+.right-side-wrapper {
+    display: flex;
+    flex-direction: row;
+    gap: 36px;
+    align-items: center;
+}
+
 .cta-btn {
     border-radius: 22px;
     color: var(--accent-11-clr);
