@@ -19,7 +19,7 @@ function DowngradePage() {
                     </div>
                 </div>
                 <hr />
-                <Inventory />
+                <Inventory need_choose={true}/>
             </ChosenItemsProvider>
         </main>
     )

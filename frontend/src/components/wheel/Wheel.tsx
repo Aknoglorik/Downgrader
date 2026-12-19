@@ -138,6 +138,8 @@ function WheelOpener({thickness = 0.1}) {
     const [rotation, setRotation] = useState(0);
     const [winner, setWinner] = useState<{item: WheelItem, iitem: InventoryItem | null} | null>(null);
 
+    const { chosenItems, toggleItem, clear } = useChosenItems();
+
     const win_or_lose_items: WheelItem[] = [
         {name: 'win', color: 'var(--accent-1-clr)', chance: 0.25},
         {name: 'lose', color: '#00000073', chance: 0.25},
@@ -165,11 +167,10 @@ function WheelOpener({thickness = 0.1}) {
             setTimeout(() => {
                 setIsSpinning(false);
                 setWinner({item: item, iitem: iitem});
+                clear();
             }, 4000);
         };
     }
-
-    const { chosenItems, toggleItem } = useChosenItems();
 
     return (
         <div className="hollow-wheel-container">
