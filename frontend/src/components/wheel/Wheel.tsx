@@ -137,13 +137,15 @@ function WheelOpener({thickness = 0.1}) {
     const [isSpinning, setIsSpinning] = useState(false);
     const [rotation, setRotation] = useState(0);
     const [winner, setWinner] = useState<{item: WheelItem, iitem: InventoryItem | null} | null>(null);
-
+    
     const { chosenItems, toggleItem, clear } = useChosenItems();
-
+    
     const win_or_lose_items: WheelItem[] = [
         {name: 'win', color: 'var(--accent-1-clr)', chance: 0.25},
         {name: 'lose', color: '#00000073', chance: 0.25},
     ]
+
+    const [chance, setChance] = useState<number[]>(win_or_lose_items.map((item) => item.chance));
 
     function spinWheel(items: WheelItem[]) {
         return () => {

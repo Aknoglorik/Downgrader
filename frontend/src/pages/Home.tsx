@@ -19,7 +19,7 @@ function HomePage() {
                     <h2 className='text-upper'>Лучшие среди конкурентов</h2>
                     <img className="big-logo" src="/we_are_the_best.png" width='300px'/>
                     <h2 className='text-upper'>Проверенные поставщики скинчиков</h2>
-                    <img src="/dev.jpeg" className="big-logo" alt="2 Перца" width="00px"/>
+                    <img src="/dev.jpeg" className="big-logo" alt="2 Перца"/>
                     <h2 className='text-upper'>Крутые режимы</h2>
                     <p>Крутка (Картинка крутки)</p>
                     <p>Даунгрейдер (Кратника дауна и грейдера)</p>

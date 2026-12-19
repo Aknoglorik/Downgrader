@@ -14,9 +14,6 @@ function DowngradePage() {
                         КОЛЕСО ФОРТУНЫ
                     </div>
                     <WheelOpener />
-                    <div>
-                        {/* <Item name='Результат'/> */}
-                    </div>
                 </div>
                 <hr />
                 <Inventory need_choose={true}/>

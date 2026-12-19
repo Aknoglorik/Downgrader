@@ -41,7 +41,7 @@ export const NikitaModal: React.FC = () => {
             {isOpen ? (
                 <div className="widget-window">
                     <div className="widget-header">
-                        <img className='ava' src='/nikita.png' />
+                        <img className='ava' src='/nikita_live.webp' />
                         <span>Никита (Тех. поддержка)</span>
                         <button type="button" onClick={toggleWidget} aria-label="Свернуть">
                             ✕
