@@ -22,11 +22,13 @@ from app.services.cases_data import get_all_cases, get_case
 router = APIRouter(tags=["cases"])
 
 
+# Список кейсов из cases_data.py (Шиза, но что поделать)
 @router.get("/cases/", response_model=CasesListOut)
 async def list_cases():
     return CasesListOut(list=get_all_cases())
 
 
+# Возвращаем словарь кейса
 @router.get("/case/{name}", response_model=CaseOut)
 async def get_case_by_name(name: str):
     case = get_case(name)
@@ -34,7 +36,12 @@ async def get_case_by_name(name: str):
         raise HTTPException(status_code=404, detail="Case not found")
     return case
 
-
+"""
+проверить кейс → проверить баланс → списать → 
+N раз выбрать предмет по весам → создать инстансы → 
+вернуть список.
+"""
+# Открываем кейс (cases_data.py)
 @router.post("/open-case/", response_model=OpenCaseResponse)
 async def open_case(payload: OpenCaseRequest, db: AsyncSession = Depends(get_db)):
     case = get_case(payload.case_type)
@@ -47,25 +54,31 @@ async def open_case(payload: OpenCaseRequest, db: AsyncSession = Depends(get_db)
     if not user:
         raise HTTPException(status_code=404, detail="User not found")
 
+    # Хватает ли монеток на кейсик
     total_cost = case["price"] * payload.how_many
     if Decimal(user.balance) < total_cost:
         raise HTTPException(status_code=400, detail="Not enough money")
 
     user.balance = Decimal(user.balance) - total_cost
 
+    # А вот тут начинается магия лудомании
+    # Создаем список предметов и вероятностей
     items = case["items"]
     chances = [i["chance"] for i in items]
 
-    created: list[ItemInstanceOut] = []
+    created: list[ItemInstanceOut] = []    # Если запустили несколько круток то и возвращяем списком
     for _ in range(payload.how_many):
-        chosen = random.choices(items, weights=chances, k=1)[0]
+        chosen = random.choices(items, weights=chances, k=1)[0] 
 
+        # Находим/создаем темплейт
         template = await _get_or_create_template(
             db=db,
             skin_name=chosen["skin_name"],
             item_type=chosen["item_type"],
             rarity=chosen["rarity"],
         )
+
+        # Создаем инстанс из выпавшего предмета
         instance = ItemInstance(
             template_id=template.id,
             user_id=user.id,

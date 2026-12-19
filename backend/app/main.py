@@ -5,7 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import CORS_ORIGINS
 from app.database import Base, engine
-from app.routers import auth, cases, credit, downgrade, inventory, users
+from app.routers import auth, cases, credit, downgrade, inventory, users, nikita
 
 
 @asynccontextmanager
@@ -36,6 +36,7 @@ app.include_router(inventory.router)
 app.include_router(cases.router)
 app.include_router(downgrade.router)
 app.include_router(credit.router)
+app.include_router(nikita.router)
 
 
 @app.get("/health")
