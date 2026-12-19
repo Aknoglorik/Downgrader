@@ -16,29 +16,32 @@ import CreditPage from '@/pages/Credit'
 import '@/styles/variables.css'
 import '@/styles/index.css'
 import '@/assets/fonts/stylesheet.css'
+import { NikitaProvider } from './components/helpers/useNikita'
 
 
 createRoot(document.getElementById('root')!).render(
     <StrictMode>
-        <BrowserRouter>
-            <Routes>
+        <NikitaProvider>
+            <BrowserRouter>
+                <Routes>
 
-                {/* site pages */}
-                <Route path='/' element={ <DefaultPage page={ <HomePage /> } /> }/>
-                <Route path='/case' element={ <DefaultPage page={ <CasesPage /> } /> }/>
-                <Route path='/case/:name' element={ <DefaultPage page={ <OpenCasePage /> } /> }/>
-                <Route path='/downgrade' element={ <DefaultPage page={ <DowngradePage /> } /> }/>
-                <Route path='/credit' element={ <DefaultPage page={ <CreditPage /> } /> }/>
-                <Route path='/faq' element={ <DefaultPage page={ <FAQPage /> } /> }/>
-                <Route path='/about' element={ <DefaultPage page={ <AboutPage /> } /> }/>
+                    {/* site pages */}
+                    <Route path='/' element={ <DefaultPage page={ <HomePage /> } /> }/>
+                    <Route path='/case' element={ <DefaultPage page={ <CasesPage /> } /> }/>
+                    <Route path='/case/:name' element={ <DefaultPage page={ <OpenCasePage /> } /> }/>
+                    <Route path='/downgrade' element={ <DefaultPage page={ <DowngradePage /> } /> }/>
+                    <Route path='/credit' element={ <DefaultPage page={ <CreditPage /> } /> }/>
+                    <Route path='/faq' element={ <DefaultPage page={ <FAQPage /> } /> }/>
+                    <Route path='/about' element={ <DefaultPage page={ <AboutPage /> } /> }/>
 
-                {/* user pages */}
-                <Route path='/inventory' element={ <DefaultPage page={ <InventoryPage /> } /> }/>
+                    {/* user pages */}
+                    <Route path='/inventory' element={ <DefaultPage page={ <InventoryPage /> } /> }/>
 
-                {/* user pages */}
-                <Route path='*' element={ <h1>404 Page not found</h1> }/>
+                    {/* user pages */}
+                    <Route path='*' element={ <h1>404 Page not found</h1> }/>
 
-            </Routes>
-        </BrowserRouter>
+                </Routes>
+            </BrowserRouter>
+        </NikitaProvider>
     </StrictMode>,
 )

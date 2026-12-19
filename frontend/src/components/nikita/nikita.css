@@ -1,0 +1,141 @@
+.widget-container {
+    position: fixed;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    font-family: sans-serif;
+}
+
+.widget-window {
+    width: min(350px, calc(100vw - 32px));
+    height: min(460px, calc(100vh - 48px));
+    display: flex;
+    flex-direction: column;
+    background: var(--light2-base-clr);;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    border: 1px solid #e0e0e0;
+}
+
+.widget-header {
+    background: var(--accent-2-clr);
+    color: #ffffff;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.widget-header button {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.widget-messages {
+    flex: 1;
+    padding: 12px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--light2-base-clr);
+}
+
+.widget-empty {
+    color: #888;
+    font-size: 13px;
+    text-align: center;
+    margin: auto 0;
+}
+
+.widget-bubble {
+    max-width: 80%;
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.4;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.widget-bubble--user {
+    align-self: flex-end;
+    background: var(--accent-2-clr);
+    color: #ffffff;
+    border-bottom-right-radius: 4px;
+}
+
+.widget-bubble--bot {
+    align-self: flex-start;
+    background: #ffffff;
+    color: #222222;
+    border: 1px solid #e5e7eb;
+    border-bottom-left-radius: 4px;
+}
+
+.widget-typing {
+    color: #666;
+    font-style: italic;
+}
+
+.widget-error {
+    color: #d32f2f;
+    font-size: 12px;
+    background: #fdecea;
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+
+.widget-form {
+    display: flex;
+    gap: 8px;
+    padding: 10px;
+    background: var(--light-base-clr);
+    flex-shrink: 0;
+}
+
+.widget-form textarea {
+    flex: 1;
+    resize: none;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 8px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.widget-form button {
+    background: var(--accent-2-clr);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 0 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.widget-form button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.widget-trigger-btn {
+    padding: 12px 20px;
+    background-color: var(--accent-2-clr);
+    color: #ffffff;
+    border: none;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
