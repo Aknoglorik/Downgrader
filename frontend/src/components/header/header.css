@@ -50,3 +50,16 @@ header > :last-child {
 #steam-logo {
     color: black;
 }
+
+.logo {
+    max-height: calc(var(--header-min-height) - 3vh);
+    flex-grow: 0;
+}
+
+.big-logo {
+    max-width: 80%;
+    max-height: 100dvh; /* ограничивает по высоте видимого окна */
+    /* width: auto;
+    height: auto; */
+    object-fit: contain;
+}

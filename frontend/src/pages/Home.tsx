@@ -1,5 +1,4 @@
 import { NavLink } from "react-router"
-import DeliveryMen from '@/assets/img/deliverymen.webp'
 
 
 function HomePage() {
@@ -14,19 +13,19 @@ function HomePage() {
                     </div>
                 </div>
                 <div className="y-spacer">
-                    <h1 className='text-upper'>DownGrader (лучше логотип)</h1>
-                    <p>Мы команда разработчиков проекта Downgrader</p>
-                    <p>Наша цель благордная. Мы забираем излишки прогнившего общества. И отдаем наши родненькие ширпотребы</p>
-                    <h2 className='text-upper'>10 дней на рынке (картинка 10)</h2>
+                    <img className="big-logo" src="/logo.png" />
+                    <h2 className='text-upper'>10 дней на рынке</h2>
+                    <img className="big-logo" src="/10days.webp" />
                     <h2 className='text-upper'>Проверенные поставщики скинчиков</h2>
-                    <img src={DeliveryMen} alt="2 Перца" width="400px"/>
+                    <img src="/dev.jpeg" className="big-logo" alt="2 Перца" width="400px"/>
                     <h2 className='text-upper'>Крутые режимы</h2>
                     <p>Крутка (Картинка крутки)</p>
                     <p>Даунгрейдер (Кратника дауна и грейдера)</p>
                     <h2 className='text-upper'>Благославлены самим габеном</h2>
+                    <img src="/gabe.jpg" className="big-logo" alt="2 Перца" width="400px"/>
                     <p>Фотку одобрения SteamAPI</p>
                     <h2 className='text-upper'>Быстрая поддержка</h2>
-                    <p>Никитка</p>
+                    <img src="/nikita.png" className="big-logo" style={{borderRadius: '100%'}}alt="2 Перца" width="200px"/>
                     <h2 className='text-upper'>Надежная система</h2>
                     <p>Код где вместо токена используется user_id из localStorage</p>
 

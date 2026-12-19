@@ -4,7 +4,9 @@ function AboutPage() {
         <main>
             <title>О нас</title>
             <h1>О нас</h1>
-            <p>Команда разработчиков</p>
+            <p>Мы команда разработчиков проекта Downgrader</p>
+            <p style={{marginBottom: '50px'}}>Наша цель благордная. Мы забираем излишки прогнившего общества. И отдаем наши родненькие ширпотребы</p>
+            <p className="center-text">Команда разработчиков</p>
             <table>
                 <thead>
                     <tr>
@@ -33,7 +35,7 @@ function AboutPage() {
                         <td>devops + database</td>
                         <td>example@mail.com</td>
                     </tr>
-                    <tr className="subhead"><td colSpan={4}>Особая благодраность</td></tr>
+                    <tr className="subhead center-text"><td colSpan={4}>Особая благодраность</td></tr>
                     <tr>
                         <td><img className='ava' src="/nikita.png"/></td>
                         <td>Никитка</td>
