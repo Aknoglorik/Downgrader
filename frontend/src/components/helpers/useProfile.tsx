@@ -14,8 +14,8 @@ interface ChosenContextType {
 const ProfileContext = createContext<ChosenContextType | null>(null);
 
 export function ProfileProvider({ children }: { children: ReactNode }) {
-    const [logged, setLogged] = useState<boolean>(false);
     let [userId, setUserId] = useLocalStorage<number | null>('user_id', null);
+    const [logged, setLogged] = useState<boolean>(userId!==null);
     const [balance, setBalance] = useState<number>(0);
 
     return (

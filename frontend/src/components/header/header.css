@@ -1,5 +1,6 @@
 header {
     min-height: var(--header-min-height);
+    max-height: var(--header-min-height);
     flex-grow: 0;
     flex-shrink: 0;
     background-color: var(--light-base-clr);
@@ -8,7 +9,7 @@ header {
     border-bottom: 1px solid #eaeaea;
     display: flex;
     gap: 36px;
-    width: 100vw;
+    /* width: 100vw; */
     align-items: center;
 }
 
