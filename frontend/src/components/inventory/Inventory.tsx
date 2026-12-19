@@ -1,3 +1,4 @@
+import { useLocalStorage } from "@/components/helpers/useLocalStorage"
 import { useChosenItems } from "../helpers/useChosenItems";
 // import Item from "./Item";
 import { IItem, type InventoryItem } from "./Item";
@@ -5,12 +6,13 @@ import ItemGrid from "./ItemGrid";
 import './inventory.css'
 
 
-function Inventory() {
-    const { toggleItem, isChosen } = useChosenItems();
+function Inventory({need_choose=false}) {
+    const [userId] = useLocalStorage<number | null>('user_id', null)
+    const { toggleItem, isChosen } = (need_choose)
+        ? useChosenItems()
+        : {toggleItem: undefined, isChosen: undefined};
 
-    let user_id = 1;
-
-    if (user_id === undefined) {
+    if (userId === null) {
         return (
             <h1>В аккаунд зайди другалек</h1>
         )
@@ -50,10 +52,10 @@ function Inventory() {
                 chance: 10,
         }
     ]
-
+    console.log(toggleItem)
     return (
         <ItemGrid>
-            {items.map((item) => (<IItem item={item} is_chosen={isChosen(item.id)} onClick={() => toggleItem(item)}/>))}
+            {items.map((item) => (<IItem item={item} is_chosen={(isChosen)? isChosen(item.id): false} onClick={toggleItem? (() => toggleItem(item)) : () => null}/>))}
         </ItemGrid>
     )
 }

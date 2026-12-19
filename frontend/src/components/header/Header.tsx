@@ -4,12 +4,15 @@ import NavBar from '../navbar/NavBar';
 import SteamIcon from './steam.svg?react'
 
 import './header.css'
+import { useLocalStorage } from '../helpers/useLocalStorage';
 
 
 function Header() {
-    let [logged, setLogged] = useState<boolean>(true);
+    let [userId, setUserId] = useLocalStorage<number | null>('user_id', null);
+    let [logged, setLogged] = useState<boolean>(userId===null);
 
     function onBtnClicked(_: React.MouseEvent<HTMLButtonElement>) {
+        setUserId(1)
         setLogged(false);
     }
 
