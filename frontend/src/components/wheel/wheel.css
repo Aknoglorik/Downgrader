@@ -4,14 +4,13 @@
     align-items: center;
     gap: 20px;
     font-family: sans-serif;
+    justify-content: space-between;
 }
-
 
 @media (max-width: 900px) {
     .hollow-wheel-container {
         flex-direction: column;
     }
-
 }
 
 .wheel-wrapper {
