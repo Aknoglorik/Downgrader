@@ -16,26 +16,26 @@ function AboutPage() {
                 </thead>
                 <tbody>
                     <tr>
-                        <td><img className='ava' src="/default_image.webp"/></td>
+                        <td><img className='ava' src="/kt.jpg"/></td>
                         <td>Зверев Алексей</td>
                         <td>Backend</td>
                         <td>example@mail.com</td>
                     </tr>
                     <tr>
-                        <td><img className='ava' src="/default_image.webp"/></td>
+                        <td><img className='ava' src="/aa.jpg"/></td>
                         <td>Лукьянов Андрей</td>
                         <td>Frontend</td>
                         <td>example@mail.com</td>
                     </tr>
                     <tr>
-                        <td><img className='ava' src="/default_image.webp"/></td>
+                        <td><img className='ava' src="/mb.jpg"/></td>
                         <td>Черашев Илья</td>
                         <td>devops + database</td>
                         <td>example@mail.com</td>
                     </tr>
                     <tr className="subhead"><td colSpan={4}>Особая благодраность</td></tr>
                     <tr>
-                        <td><img className='ava' src="/default_image.webp"/></td>
+                        <td><img className='ava' src="/nikita.png"/></td>
                         <td>Никитка</td>
                         <td>Служба поддержки пользователей</td>
                         <td>example@mail.com</td>
