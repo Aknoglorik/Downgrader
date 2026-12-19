@@ -21,6 +21,7 @@ class ItemInstanceOut(BaseModel):
     skin_name: str
     item_type: str
     rarity: str
+    image_id: str
     metadata: ItemMetadata
 
     class Config:

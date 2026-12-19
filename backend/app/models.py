@@ -44,6 +44,7 @@ class ItemTemplate(Base):
     skin_name: Mapped[str] = mapped_column(String(256), nullable=False)
     item_type: Mapped[str] = mapped_column(String(128), nullable=False)
     rarity: Mapped[str] = mapped_column(String(128), nullable=False)
+    image_id: Mapped[str] = mapped_column(String(64), nullable=False)
 
     instances: Mapped[list["ItemInstance"]] = relationship(
         back_populates="template",

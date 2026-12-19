@@ -26,6 +26,7 @@ def _to_out(instance: ItemInstance) -> ItemInstanceOut:
         skin_name=t.skin_name,
         item_type=t.item_type,
         rarity=t.rarity,
+        image_id=t.image_id,          # <-- новое
         metadata=ItemMetadata(
             skin_float=md.get("skin_float", 0.0),
             skin_float_name=md.get("skin_float_name", "Unknown"),
