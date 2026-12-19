@@ -16,6 +16,11 @@ function Header() {
         setLogged(false);
     }
 
+    function onExit(_: React.MouseEvent<HTMLButtonElement>) {
+        setUserId(null)
+        setLogged(true);
+    }
+
     const active_link_class = "nav__link-active";
     const default_link_class = "nav__link";
 
@@ -28,14 +33,19 @@ function Header() {
             <NavBar active={active_link_class} default_={default_link_class} />
 
             {
-                logged?
-                <button className="cta-btn" onClick={onBtnClicked}>
-                    <span>Войти через стим   </span>
-                    <SteamIcon id="steam-logo" width="20" height="20"/>
-                </button> :
-                <NavLink to='/inventory' className={ ({isActive}) => isActive? active_link_class : default_link_class }>
-                    Инвентарь
-                </NavLink>
+                logged
+                    ? <button className="cta-btn" onClick={onBtnClicked}>
+                            <span>Войти через стим   </span>
+                            <SteamIcon id="steam-logo" width="20" height="20"/>
+                        </button>
+                    : <div className='right-side-wrapper'>
+                        <NavLink to='/inventory'>
+                            <img className='ava' src='/default_image.webp' />
+                        </NavLink>
+                        <button className="cta-btn" onClick={onExit}>
+                            <span>Выйти</span>
+                        </button>
+                    </div>
             }
 
         </header>
