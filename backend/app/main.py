@@ -20,6 +20,7 @@ app = FastAPI(
     title="DownGrader API",
     version="0.1.0",
     lifespan=lifespan,
+    root_path="/api",
 )
 
 app.add_middleware(
