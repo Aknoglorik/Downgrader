@@ -5,4 +5,21 @@ footer {
     flex-shrink: 0;
     background-color: var(--dark-base-clr);
     padding: var(--padding-base);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.footer__navlink__wraper {
+    margin-top: 50px;
+    display: flex;
+    flex-direction: row;
+    gap: 36px;
+    justify-content: space-between;
+}
+
+.footer__navlink {
+    text-decoration: none;
+    color: var(--accent-2-clr);
+
 }
