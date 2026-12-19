@@ -1,27 +1,26 @@
 import Inventory from "@/components/inventory/Inventory"
-import Item from "@/components/inventory/Item"
+import WheelOpener from "@/components/wheel/Wheel";
+import { ChosenItemsProvider } from "@/components/helpers/useChosenItems";
+
 
 function DowngradePage() {
-
     return (
         <main>
             <title>Даунгрейд</title>
             <h1>Даунгрейд</h1>
-            <div className="row-flex">
-                <div className="item_selector">
-                    <Item name='+'/>
-                    <Item name='+'/>
-                    <Item name='+'/>
+            <ChosenItemsProvider>
+                <div className="row-flex">
+                    <div>
+                        КОЛЕСО ФОРТУНЫ
+                    </div>
+                    <WheelOpener />
+                    <div>
+                        {/* <Item name='Результат'/> */}
+                    </div>
                 </div>
-                <div>
-                    КОЛЕСО ФОРТУНЫ
-                </div>
-                <div>
-                    <Item name='Результат'/>
-                </div>
-            </div>
-            <hr />
-            <Inventory />
+                <hr />
+                <Inventory />
+            </ChosenItemsProvider>
         </main>
     )
 }
