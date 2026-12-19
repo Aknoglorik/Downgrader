@@ -1,3 +1,4 @@
+// import { useState } from 'react';
 import './item.css'
 
 
@@ -24,10 +25,32 @@ export interface CaseItem {
 }
 
 
+export interface InventoryItem {
+    id: number
+    skin_name: string
+    item_type: string
+    rarity: Rarity
+    price: number
+    chance: number
+}
+
+
 
 function Item({item}: {item: CaseItem}) {
     return (
         <div className="item">
+            <img
+                className="case_card__image"
+                style={{border: `1px solid ${RarityColor[item.rarity]}`, width: "100%", height: "100%"}}
+            />
+            {item.skin_name}
+        </div>
+    )
+}
+
+export function IItem({item, onClick, is_chosen = false}: {item: InventoryItem, onClick: () => void, is_chosen: boolean}) {
+    return (
+        <div className={is_chosen ? 'chosen-item' : 'item'} onClick={() => onClick()} >
             <img
                 className="case_card__image"
                 style={{border: `1px solid ${RarityColor[item.rarity]}`, width: "100%", height: "100%"}}
