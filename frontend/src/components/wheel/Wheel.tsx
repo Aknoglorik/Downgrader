@@ -22,9 +22,9 @@ function getItemAngles(items: WheelItem[], index: number): number[] {
         const item = items[i];
         cumulative_chance_before_winner += item.chance;
     }
-    let angle1 = cumulative_chance_before_winner * 360;
+    let angle1 = cumulative_chance_before_winner / max_chance * 360;
     let angle2 = (cumulative_chance_before_winner + items[index].chance) / max_chance * 360;
-
+   
     return [angle1, angle2]
 }
 
@@ -103,30 +103,46 @@ function ItemPlaceholder({item=null, img=undefined}: {item: InventoryItem | null
 }
 
 
-function ChanceButton({chance}: {chance: number}) {
-    const { winChance, setWinChance} = useChosenItems();
+function ChanceButton({chance, enabled}: {chance: number, enabled: boolean}) {
+    const { winChance, setWinChance } = useChosenItems();
     let default_btn = 'chance-btn'
     let active_btn = 'active-chance-btn'
     
-    return <button className={(winChance == chance)? active_btn : default_btn} onClick={() => setWinChance(chance)}>{chance}%</button>
+    return <button disabled={!enabled} className={(winChance == chance)? active_btn : default_btn} onClick={() => setWinChance(chance)}>{chance}%</button>
 }
 
-function DefaultChanceBtnGrid() {
+function DefaultChanceBtnGrid({enabled}: {enabled: boolean}) {
     return (
         <div className="grid__chance-btn">
-            <ChanceButton chance={1}  />
-            <ChanceButton chance={5}  />
-            <ChanceButton chance={10} />
-            <ChanceButton chance={20} />
-            <ChanceButton chance={50} />
-            <ChanceButton chance={75} />
-            <ChanceButton chance={90} />
+            <ChanceButton enabled={enabled} chance={1}  />
+            <ChanceButton enabled={enabled} chance={5}  />
+            <ChanceButton enabled={enabled} chance={10} />
+            <ChanceButton enabled={enabled} chance={20} />
+            <ChanceButton enabled={enabled} chance={50} />
+            <ChanceButton enabled={enabled} chance={75} />
+            <ChanceButton enabled={enabled} chance={90} />
         </div>
     )
 }
 
 
-function WheelOpener({thickness = 0.1}) {
+function WheelButton({isSpinning, onClick}: {isSpinning: boolean, onClick: () => void}) {
+    return (
+        <div className="wheel-center">
+            <button 
+                className={`center-spin-btn ${isSpinning ? 'center-spin-btn--spinning' : ''}`} 
+                onClick={onClick} 
+                disabled={isSpinning}
+            >
+                <img className="center-spin-btn__img" src="/gabe.jpg" alt="" />
+                <span className="center-spin-btn__text">КРУТИТЬ</span>
+            </button>
+        </div>
+    )
+}
+
+
+function WheelOpener({thickness = 0.05}) {
     const [isSpinning, setIsSpinning] = useState(false);
     const [rotation, setRotation] = useState(0);
     const [winner, setWinner] = useState<{item: WheelItem, iitem: InventoryItem | null} | null>(null);
@@ -152,34 +168,34 @@ function WheelOpener({thickness = 0.1}) {
         return async () => {
             if (isSpinning) return;
 
-            let response = await fetch('/api/open-downgrade/', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({"skin_ids": chosenItems.map((item) => item.id)}),
-            });
-            if (!response.ok) return;
-            let data = await response.json()
+            // let response = await fetch('/api/open-downgrade/', {
+            //     method: 'POST',
+            //     headers: {
+            //         'Content-Type': 'application/json',
+            //     },
+            //     body: JSON.stringify({"skin_ids": chosenItems.map((item) => item.id)}),
+            // });
+            // if (!response.ok) return;
+            // let data = await response.json()
 
-            response = await fetch('/api/inventory/skin', {
-                method: 'GET',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({"skin_id": data.skin_instance_id}),
-            });
+            // response = await fetch('/api/inventory/skin', {
+            //     method: 'GET',
+            //     headers: {
+            //         'Content-Type': 'application/json',
+            //     },
+            //     body: JSON.stringify({"skin_id": data.skin_instance_id}),
+            // });
             
-            let index = items.map((item) => item.name).indexOf(data.result);
-            let item = items[index]
+            // let index = items.map((item) => item.name).indexOf(data.result);
+            // let item = items[index]
 
-            if (!response.ok) return;
-            let iitem: InventoryItem = await response.json()
+            // if (!response.ok) return;
+            // let iitem: InventoryItem = await response.json()
 
             setIsSpinning(true);
             setWinner(null)
 
-            // const {item, index, iitem} = getWinner(items);
+            const {item, index, iitem} = getWinner(items);
 
             let [angle1, angle2] = getItemAngles(items, index)
             
@@ -215,12 +231,7 @@ function WheelOpener({thickness = 0.1}) {
                 <div className="pointer">▼</div>
                 <Wheel items={win_or_lose_items} thickness={thickness} isSpinning={isSpinning} rotation={rotation} />
 
-                {/* Полый центр (сюда можно поместить кнопку, счетчик или иконку) */}
-                <div className="wheel-center">
-                    <button className="center-spin-btn" onClick={spinWheel(win_or_lose_items)} disabled={isSpinning}>
-                    {isSpinning ? '...' : 'КРУТИТЬ'}
-                    </button>
-                </div>
+                <WheelButton isSpinning={isSpinning} onClick={spinWheel(win_or_lose_items)} />
             </div>
             
             <div style={{display: "flex", flexDirection: "column"}}>
@@ -229,7 +240,7 @@ function WheelOpener({thickness = 0.1}) {
                     {!winner && <ItemPlaceholder item={null} img='/winner_template.webp'/>}
                     {winner && winner.item.name==='lose' && <ItemPlaceholder item={null} img='/winner_template.webp'/>}
                 </ItemGrid>
-                <DefaultChanceBtnGrid />
+                <DefaultChanceBtnGrid enabled={!isSpinning} />
             </div>
         </div>
     );
