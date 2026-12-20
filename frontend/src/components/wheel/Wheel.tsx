@@ -29,6 +29,7 @@ function getItemAngles(items: WheelItem[], index: number): number[] {
 }
 
 
+// @ts-ignore
 function getWinner(items: WheelItem[]): {item: WheelItem, index: number, iitem: InventoryItem | null} {
     const rand = Math.random();
     let cumulative = 0;
@@ -167,34 +168,34 @@ function WheelOpener({thickness = 0.05}) {
         return async () => {
             if (isSpinning) return;
 
-            // let response = await fetch('/api/open-downgrade/', {
-            //     method: 'POST',
-            //     headers: {
-            //         'Content-Type': 'application/json',
-            //     },
-            //     body: JSON.stringify({"skin_ids": chosenItems.map((item) => item.id)}),
-            // });
-            // if (!response.ok) return;
-            // let data = await response.json()
+            let response = await fetch('/api/open-downgrade/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({"skin_ids": chosenItems.map((item) => item.id)}),
+            });
+            if (!response.ok) return;
+            let data = await response.json()
 
-            // response = await fetch('/api/inventory/skin', {
-            //     method: 'GET',
-            //     headers: {
-            //         'Content-Type': 'application/json',
-            //     },
-            //     body: JSON.stringify({"skin_id": data.skin_instance_id}),
-            // });
+            response = await fetch('/api/inventory/skin', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({"skin_id": data.skin_instance_id}),
+            });
             
-            // let index = items.map((item) => item.name).indexOf(data.result);
-            // let item = items[index]
+            let index = items.map((item) => item.name).indexOf(data.result);
+            let item = items[index]
 
-            // if (!response.ok) return;
-            // let iitem: InventoryItem = await response.json()
+            if (!response.ok) return;
+            let iitem: InventoryItem = await response.json()
 
             setIsSpinning(true);
             setWinner(null)
 
-            const {item, index, iitem} = getWinner(items);
+            // const {item, index, iitem} = getWinner(items);
 
             let [angle1, angle2] = getItemAngles(items, index)
             
