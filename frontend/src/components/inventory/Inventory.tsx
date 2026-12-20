@@ -22,7 +22,7 @@ function Inventory({need_choose=false}) {
 
 
     useEffect(() => {
-        fetch(`/api/inventory/${userId}/`).then((response) => {
+        fetch(`/api/inventory/${userId}`).then((response) => {
             if (!response.ok) throw Error('aaa');
             return response.json()
         }).then((data) => {

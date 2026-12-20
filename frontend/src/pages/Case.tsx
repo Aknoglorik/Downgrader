@@ -21,7 +21,7 @@ function OpenCasePage() {
     if (!name) return null;
 
     useEffect(() => {
-        fetch(`/api/case/${name}/`)
+        fetch(`/api/case/${name}`)
             .then((res) => {
                 if (!res.ok) throw new Error('Ошибка сети');
                 return res.json();
