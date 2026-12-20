@@ -8,11 +8,9 @@ function DowngradePage() {
         <main>
             <title>Даунгрейд</title>
             <h1>Даунгрейд</h1>
+            <p>Выберите до 3х предметов и укажите шанс выигыша</p>
             <ChosenItemsProvider>
                 <div className="row-flex">
-                    <div>
-                        КОЛЕСО ФОРТУНЫ
-                    </div>
                     <WheelOpener />
                 </div>
                 <hr style={{marginTop: '100px'}}/>

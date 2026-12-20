@@ -14,38 +14,6 @@ export interface WheelItem {
 }
 
 
-function createRingSegmentByChance(start_chance: number, end_chance: number, thickness: number) {
-    const startAngle = start_chance * 360;
-    const endAngle = end_chance * 360
-
-    const outerR = 1;
-    const innerR = 1 - thickness;
-
-    const startRad = (startAngle * Math.PI) / 180;
-    const endRad = (endAngle * Math.PI) / 180;
-
-    const x1Outer = Math.cos(startRad) * outerR;
-    const y1Outer = Math.sin(startRad) * outerR;
-    const x2Outer = Math.cos(endRad) * outerR;
-    const y2Outer = Math.sin(endRad) * outerR;
-
-    const x1Inner = Math.cos(endRad) * innerR;
-    const y1Inner = Math.sin(endRad) * innerR;
-    const x2Inner = Math.cos(startRad) * innerR;
-    const y2Inner = Math.sin(startRad) * innerR;
-
-    const largeArc = endAngle - startAngle > 180 ? 1 : 0;
-
-    return [
-        `M ${x1Outer} ${y1Outer}`,
-        `A ${outerR} ${outerR} 0 ${largeArc} 1 ${x2Outer} ${y2Outer}`,
-        `L ${x1Inner} ${y1Inner}`,
-        `A ${innerR} ${innerR} 0 ${largeArc} 0 ${x2Inner} ${y2Inner}`,
-        'Z',
-    ].join(' ');
-};
-
-
 function getItemAngles(items: WheelItem[], index: number): number[] {
     let cumulative_chance_before_winner = 0;
     let max_chance = items.reduce((acc, i) => acc += i.chance, 0);
@@ -84,45 +52,47 @@ interface WheelProps {
 }
 
 
-function Wheel({items, thickness, isSpinning, rotation}: WheelProps) {
-    let paths = [];
+function Wheel({ items, thickness, isSpinning, rotation }: WheelProps) {
+    const max_chance = items.reduce((acc, i) => acc + i.chance, 0);
+    const r = 1 - thickness / 2;
+    const circumference = 2 * Math.PI * r;
     let cumulative_chance = 0;
-    let max_chance = items.reduce((acc, i) => acc += i.chance, 0);
-
-    for (let i = 0; i < items.length - 1; i++) {
-        const item = items[i];
-        let norm_chance = item.chance / max_chance;
-        paths.push(
-            <path
-                key={item.name}
-                d={createRingSegmentByChance(cumulative_chance, cumulative_chance + norm_chance, thickness)}
-                fill={item.color}
-            />
-        )
-        cumulative_chance += norm_chance;
-    }
-
-    let last_index = items.length - 1;
-    paths.push(
-        <path
-            key={items[last_index].name}
-            d={createRingSegmentByChance(cumulative_chance, 1, thickness)}
-            fill={items[last_index].color}
-        />
-    )
 
     return (
-        <svg
-            className="wheel-svg"
-            viewBox="-1.05 -1.05 2.1 2.1"
+        <svg className="wheel-svg" viewBox="-1.05 -1.05 2.1 2.1"
             style={{
                 transform: `rotate(${rotation - 90}deg)`,
                 transition: isSpinning ? 'transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99)' : 'none',
             }}
         >
-            {paths}
+            {items.map((item) => {
+                const norm_chance = item.chance / max_chance;
+                const dashLength = norm_chance * circumference;
+                const dashOffset = -cumulative_chance * circumference;
+                
+                cumulative_chance += norm_chance;
+
+                return (
+                    <circle
+                        key={item.name}
+                        r={r}
+                        cx={0}
+                        cy={0}
+                        fill="none"
+                        stroke={item.color}
+                        strokeWidth={thickness}
+                        strokeDasharray={`${dashLength} ${circumference}`}
+                        strokeDashoffset={dashOffset}
+                        style={{
+                            transition: isSpinning 
+                                ? 'none' 
+                                : 'stroke-dasharray 0.4s ease-out, stroke-dashoffset 0.4s ease-out',
+                        }}
+                    />
+                );
+            })}
         </svg>
-    )
+    );
 }
 
 
@@ -133,16 +103,46 @@ function ItemPlaceholder({item=null, img=undefined}: {item: InventoryItem | null
 }
 
 
+function ChanceButton({chance}: {chance: number}) {
+    const { winChance, setWinChance} = useChosenItems();
+    let default_btn = 'chance-btn'
+    let active_btn = 'active-chance-btn'
+    
+    return <button className={(winChance == chance)? active_btn : default_btn} onClick={() => setWinChance(chance)}>{chance}%</button>
+}
+
+function DefaultChanceBtnGrid() {
+    return (
+        <div className="grid__chance-btn">
+            <ChanceButton chance={1}  />
+            <ChanceButton chance={5}  />
+            <ChanceButton chance={10} />
+            <ChanceButton chance={20} />
+            <ChanceButton chance={50} />
+            <ChanceButton chance={75} />
+            <ChanceButton chance={90} />
+        </div>
+    )
+}
+
+
 function WheelOpener({thickness = 0.1}) {
     const [isSpinning, setIsSpinning] = useState(false);
     const [rotation, setRotation] = useState(0);
     const [winner, setWinner] = useState<{item: WheelItem, iitem: InventoryItem | null} | null>(null);
     
-    const { chosenItems, toggleItem, clear } = useChosenItems();
+    const { chosenItems, toggleItem, clear, winChance, setWinChance } = useChosenItems();
 
+    useEffect(() => {
+        if (winChance <= 0) {
+            setWinChance(50);
+        }
+    }, [winChance, setWinChance]);
+
+    const safeWinChance = winChance <= 0 ? 50 : winChance;
     const win_or_lose_items: WheelItem[] = [
-        {name: 'win', color: 'var(--accent-1-clr)', chance: 1},
-        {name: 'lose', color: '#00000073', chance: 1},
+        {name: 'win', color: 'var(--accent-1-clr)', chance: safeWinChance},
+        {name: 'lose', color: '#00000073', chance: 100 - safeWinChance},
     ]
     useEffect(() => {
         fetch('/')
@@ -207,7 +207,7 @@ function WheelOpener({thickness = 0.1}) {
                     Array.from({length: 3}, (_, i) => (
                         chosenItems.length > i
                             ? <IItem item={chosenItems[i]} is_chosen={false} onClick={() => toggleItem(chosenItems[i])}/>
-                            : <ItemPlaceholder item={null}/>
+                            : <ItemPlaceholder item={null} img='/plus.png' />
                     ))
                 }
             </ItemGrid>
@@ -222,12 +222,15 @@ function WheelOpener({thickness = 0.1}) {
                     </button>
                 </div>
             </div>
-
-            <ItemGrid>
-                {winner && winner.item.name==='win'  && <ItemPlaceholder item={winner.iitem} />}
-                {!winner && <ItemPlaceholder item={null} img='/winner_template.webp'/>}
-                {winner && winner.item.name==='lose' && <ItemPlaceholder item={null} img='/winner_template.webp'/>}
-            </ItemGrid>
+            
+            <div style={{display: "flex", flexDirection: "column"}}>
+                <ItemGrid>
+                    {winner && winner.item.name==='win'  && <ItemPlaceholder item={winner.iitem} />}
+                    {!winner && <ItemPlaceholder item={null} img='/winner_template.webp'/>}
+                    {winner && winner.item.name==='lose' && <ItemPlaceholder item={null} img='/winner_template.webp'/>}
+                </ItemGrid>
+                <DefaultChanceBtnGrid />
+            </div>
         </div>
     );
 }

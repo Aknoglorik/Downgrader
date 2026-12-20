@@ -2,16 +2,19 @@ import { createContext, useContext, useState, type ReactNode } from 'react';
 import type { InventoryItem } from '../inventory/Item';
 
 interface ChosenContextType {
-    chosenItems: InventoryItem[];
-    toggleItem: (item: InventoryItem) => void;
-    isChosen: (id: number) => boolean;
-    clear: () => void;
+    chosenItems: InventoryItem[]
+    toggleItem: (item: InventoryItem) => void
+    isChosen: (id: number) => boolean
+    clear: () => void
+    winChance: number
+    setWinChance: (_: number) => void
 }
 
 const ChosenItemsContext = createContext<ChosenContextType | null>(null);
 
 export function ChosenItemsProvider({ children }: { children: ReactNode }) {
     const [chosenItems, setChosenItems] = useState<InventoryItem[]>([]);
+    const [winChance, setWinChance] = useState<number>(0);
 
     const toggleItem = (item: InventoryItem) => {
         if (chosenItems.length === 3 && !chosenItems.some((el) => el.id === item.id))
@@ -31,7 +34,7 @@ export function ChosenItemsProvider({ children }: { children: ReactNode }) {
     const clear = () => setChosenItems([]);
 
     return (
-        <ChosenItemsContext.Provider value={{ chosenItems, toggleItem, isChosen, clear }}>
+        <ChosenItemsContext.Provider value={{ chosenItems, toggleItem, isChosen, clear, winChance, setWinChance }}>
             {children}
         </ChosenItemsContext.Provider>
     );

@@ -74,3 +74,39 @@
     background: #95a5a6;
     cursor: not-allowed;
 }
+
+.grid__chance-btn {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 8px;     /* Отступ только между верхним и нижним рядом */
+    column-gap: 0;    /* Вплотную по горизонтали */
+    max-width: 240px; /* Ширина под 3 кнопки (82px * 3 = 246px) */
+    margin: 0 auto;
+}
+
+.chance-btn,
+.active-chance-btn {
+  width: 60px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  margin-left: -1px; /* Чтобы рамки соседних кнопок не удваивались */
+  background-color: rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  transform: skewX(-18deg);
+  transition: all 0.2s ease;
+}
+
+/* Поднимаем активную и наведенную кнопку выше соседей, чтобы ее рамка не перекрывалась */
+.chance-btn:hover,
+.active-chance-btn {
+  position: relative;
+  z-index: 1;
+}
+
+.active-chance-btn {
+  background-color: var(--accent-1-clr);
+  border-color: var(--accent-1-clr);
+}
