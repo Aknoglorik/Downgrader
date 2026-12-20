@@ -55,7 +55,9 @@ async def open_case(payload: OpenCaseRequest, db: AsyncSession = Depends(get_db)
         raise HTTPException(status_code=404, detail="Case not found")
 
     # Один пользователь — берём первого
-    user_result = await db.execute(select(User).limit(1))
+    user_result = await db.execute(
+    select(User).where(User.id == payload.user_id)
+    )
     user = user_result.scalar_one_or_none()
     if not user:
         raise HTTPException(status_code=404, detail="User not found")

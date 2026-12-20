@@ -31,7 +31,9 @@ async def open_downgrade(
     if not instances:
         raise HTTPException(status_code=404, detail="Skins not found")
 
-    user_result = await db.execute(select(User).limit(1))
+    user_result = await db.execute(
+        select(User).where(User.id == payload.user_id)
+    )
     user = user_result.scalar_one_or_none()
     if not user:
         raise HTTPException(status_code=404, detail="User not found")

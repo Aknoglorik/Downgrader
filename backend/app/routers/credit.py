@@ -25,7 +25,9 @@ def _base_chance(amount: int) -> float:
 
 @router.post("/get-money-from-credite/", response_model=CreditResponse)
 async def get_credit(payload: CreditRequest, db: AsyncSession = Depends(get_db)):
-    user_result = await db.execute(select(User).limit(1))
+    user_result = await db.execute(
+        select(User).where(User.id == payload.user_id)
+    )
     user = user_result.scalar_one_or_none()
     if not user:
         raise HTTPException(status_code=404, detail="User not found")

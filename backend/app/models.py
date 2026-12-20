@@ -26,6 +26,9 @@ class User(Base):
     registration_date: Mapped[date] = mapped_column(
         Date, nullable=False, default=date.today
     )
+    avatar_url: Mapped[str] = mapped_column(
+        String(512), nullable=False, default=""
+    )
 
     instances: Mapped[list["ItemInstance"]] = relationship(
         back_populates="user",

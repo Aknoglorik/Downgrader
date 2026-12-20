@@ -21,7 +21,7 @@ class ItemInstanceOut(BaseModel):
     skin_name: str
     item_type: str
     rarity: str
-    image_id: str
+    image_id: str = ""
     metadata: ItemMetadata
 
     class Config:
@@ -38,6 +38,7 @@ class LoginResponse(BaseModel):
     user_id: int
     name: str
     balance: Decimal
+    avatar_url: str = ""
 
 
 class UserOut(BaseModel):
@@ -46,9 +47,14 @@ class UserOut(BaseModel):
     balance: Decimal
     steam_account_url: str
     registration_date: date
+    avatar_url: str = ""
 
     class Config:
         from_attributes = True
+
+
+class DeleteAccountRequest(BaseModel):
+    user_id: int
 
 
 # ---------- Inventory ----------
@@ -83,6 +89,7 @@ class CaseOut(BaseModel):
     price: Decimal
     items: list[CaseItem]
 
+
 class CaseShort(BaseModel):
     key: str
     name: str
@@ -94,6 +101,7 @@ class CasesListOut(BaseModel):
 
 
 class OpenCaseRequest(BaseModel):
+    user_id: int
     how_many: int = Field(..., ge=1, le=10)
     case_type: str
 
@@ -104,9 +112,8 @@ class OpenCaseResponse(BaseModel):
 
 # ---------- Downgrade ----------
 
-ALLOWED_CHANCES = (1, 5, 10, 20, 50, 75, 90)
-
 class DowngradeRequest(BaseModel):
+    user_id: int
     skin_ids: list[int] = Field(..., min_length=1)
     chance: Literal[1, 5, 10, 20, 50, 75, 90]
 
@@ -119,6 +126,7 @@ class DowngradeResponse(BaseModel):
 # ---------- Credit ----------
 
 class CreditRequest(BaseModel):
+    user_id: int
     amount: int = Field(..., gt=0)
     promo_code: Optional[str] = None
 
