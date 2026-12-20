@@ -7,7 +7,7 @@ import './header.css'
 
 
 function Header() {
-    let {logged, balance, name} = useProfile();
+    let {logged, balance, name, picture} = useProfile();
 
     const active_link_class = "nav__link-active";
     const default_link_class = "nav__link";
@@ -32,7 +32,7 @@ function Header() {
                         </NavLink>
                         <NavLink to='/inventory' className={default_link_class}>
                             <div className='ava-name-wrapper'>
-                                <img className='ava' src='/default_image.webp' />
+                                <img className='ava' src={picture? picture : '/default_image.webp'} />
                                 <span style={{fontSize: 10, textDecoration: 'none'}}>{name}</span>
 
                             </div>

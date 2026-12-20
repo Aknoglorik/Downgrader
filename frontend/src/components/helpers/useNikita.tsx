@@ -118,7 +118,7 @@ export const NikitaProvider: React.FC<{ children: ReactNode }> = ({ children }) 
             setError(null);
 
             try {
-                const response = await fetch('/api/nikita', {
+                const response = await fetch('/api/nikita/', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',

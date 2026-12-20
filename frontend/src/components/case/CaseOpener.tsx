@@ -95,7 +95,7 @@ function OpenCaseBtn({price, disabled, onClick}: {price: string, disabled: boole
 function WinnerItemPlacement({item, openBtn, onSellClick}: {item: CaseOut, openBtn: React.JSX.Element, onSellClick: () => Promise<void>}) {
     return (
         <div className="winner-banner" style={{ borderColor: RarityColor[item.rarity] }}>
-            <img src={`/skins/${item.image_id!}.png`} className='case_card__image' style={{height: "200px"}}/>
+            <img src={`/skins/${item.image_id!}.png`} className='item_card__image' style={{height: "200px"}}/>
             <span style={{ color: RarityColor[item.rarity] }}>{item.skin_name}</span>
             <div className='winner-banner__buttons-wrapper'>
                 <button className="open-btn" onClick={onSellClick}>Продать {item.metadata.price}₽</button>
@@ -119,7 +119,7 @@ export default function CaseOpener({isLoading, caseInfo}: CaseOpenerProps) {
 
     const containerRef = useRef<HTMLDivElement>(null);
 
-    const { fetchBalance, setBalance } = useProfile();
+    const { userId, fetchBalance, setBalance } = useProfile();
 
     if (tape.length < 1)
         setTape(Array.from({ length: TOTAL_CARDS }, () => getRandomItem(caseInfo.items)));
@@ -127,13 +127,12 @@ export default function CaseOpener({isLoading, caseInfo}: CaseOpenerProps) {
     const handleOpenCase = async () => {
         if (isSpinning) return;
 
-        console.log({"how_many": 1, "case_type": caseInfo.key})
         let response = await fetch('/api/open-case/', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: JSON.stringify({"how_many": 1, "case_type": caseInfo.key}),
+            body: JSON.stringify({"user_id": userId, "how_many": 1, "case_type": caseInfo.key}),
         });
         if (!response.ok) return;
         let data: CaseOut[] = (await response.json())['skins']
@@ -146,7 +145,6 @@ export default function CaseOpener({isLoading, caseInfo}: CaseOpenerProps) {
 
         // const winningItem = getRandomItem(caseInfo.items);
         const winningItem = data[0];
-        console.log(winningItem)
         if (winner) {
             const newTape = Array.from({ length: TOTAL_CARDS }, () => getRandomItem(caseInfo.items));
             newTape[WINNER_INDEX] = convertItem(winningItem);

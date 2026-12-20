@@ -5,6 +5,7 @@ import Item, { IItem } from "../inventory/Item";
 
 import './wheel.css'
 import { useChosenItems } from "../helpers/useChosenItems";
+import { useProfile } from "../helpers/useProfile";
 
 
 export interface WheelItem {
@@ -40,8 +41,6 @@ function getWinner(items: WheelItem[]): {item: WheelItem, index: number, iitem: 
         if (rand <= cumulative) return {item: item, index: items.indexOf(item), iitem: null};
     }
     return {item: items[0], index: 0, iitem: null};
-
-    // TODO! shold be fetch('downgrade')
 }
 
 
@@ -153,6 +152,7 @@ function WheelOpener({thickness = 0.05}) {
     const [winner, setWinner] = useState<WinnerItem | null>(null);
     
     const { isSpinning, setIsSpinning, chosenItems, toggleItem, clear, winChance, setWinChance } = useChosenItems();
+    let { userId } = useProfile();
 
     useEffect(() => {
         if (winChance <= 0) {
@@ -165,9 +165,6 @@ function WheelOpener({thickness = 0.05}) {
         {name: 'win', color: 'var(--accent-1-clr)', chance: safeWinChance},
         {name: 'lose', color: '#00000073', chance: 100 - safeWinChance},
     ]
-    useEffect(() => {
-        fetch('/')
-    }, [chosenItems])
 
     function spinWheel(items: WheelItem[]) {
         return async () => {
@@ -178,7 +175,7 @@ function WheelOpener({thickness = 0.05}) {
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify({"skin_ids": chosenItems.map((item) => item.id), "chance": winChance}),
+                body: JSON.stringify({"user_id": userId, "skin_ids": chosenItems.map((item) => item.id), "chance": winChance}),
             });
             if (!response.ok) return;
             let data = await response.json()

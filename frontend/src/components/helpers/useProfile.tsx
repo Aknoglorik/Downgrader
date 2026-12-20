@@ -16,6 +16,7 @@ interface ChosenContextType {
     fetchBalance: () => void
     login: (_: string) => Promise<boolean>
     logout: () => void
+    deleteAcc: () => void
 }
 
 const ProfileContext = createContext<ChosenContextType | null>(null);
@@ -29,19 +30,13 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
     let [name, setName] = useLocalStorage<string>('name', '');
 
     async function fetchBalance() {
-        let response = await fetch('/api/me/1')
+        let response = await fetch(`/api/me/${userId}`)
         if (!response.ok) return
         let data = await response.json()
         setBalance(data.balance)
     }
 
     async function login(steam_url: string) {
-        // setUserId(1)
-        // setLogged(true)
-        // setBalance(Number(230))
-        // setName('Полубуббубуб')
-        // setPicture()
-        // return true
         let response = await fetch('/api/login/', {
             method: 'POST',
             headers: {
@@ -51,12 +46,12 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
         });
 
         if (!response.ok) return false
-        let data: {user_id: number, name: string, balance: string} = await response.json()
+        let data: {user_id: number, name: string, balance: string, avatar_url: string} = await response.json()
         setUserId(data.user_id)
         setLogged(true)
         setBalance(Number(data.balance))
         setName(data.name)
-        // setPicture()
+        setPicture(data.avatar_url)
         return true
     }
 
@@ -67,8 +62,23 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
         setName('')
     }
 
+    async function deleteAcc() {        
+        await fetch('/api/login/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({ user_id: userId }),
+        });
+
+        setUserId(null)
+        setLogged(false)
+        setBalance(0)
+        setName('')
+    }
+
     return (
-        <ProfileContext.Provider value={{ logged, setLogged, balance, setBalance, userId, setUserId, picture, setPicture, name, setName, fetchBalance, login, logout }}>
+        <ProfileContext.Provider value={{ logged, setLogged, balance, setBalance, userId, setUserId, picture, setPicture, name, setName, fetchBalance, login, logout, deleteAcc }}>
             {children}
         </ProfileContext.Provider>
     );

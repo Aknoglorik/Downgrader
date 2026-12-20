@@ -5,7 +5,7 @@ import React, { useState } from 'react';
 function PromoForm() {
     const [amount, setAmount] = useState('');
     const [promoCode, setPromoCode] = useState('');
-    let {setBalance} = useProfile()
+    let {userId, setBalance} = useProfile()
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         // @ts-ignore
@@ -23,7 +23,7 @@ function PromoForm() {
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: JSON.stringify({"amount": numericAmount, "promo_code": promoCode}),
+            body: JSON.stringify({"user_id": userId, "amount": numericAmount, "promo_code": promoCode}),
         });
 
         if (!response.ok) return false;

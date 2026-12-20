@@ -3,6 +3,7 @@
     flex-direction: column;
     padding: var(--padding-base) !important;
     height: calc(min(1vh, 1vw) * 30);
+    max-width: calc(min(1vh, 1vw) * 45);
     background-color: rgba(0, 0, 0, 0.245);
     border-radius: 10px;
 }
@@ -15,11 +16,14 @@
     border-radius: 10px;
     background-color: color-mix(in srgb, var(--accent-21-clr) 50%, rgba(0, 0, 0, 0.282) 50%);
     box-shadow: 0 4px 12px rgba(59, 130, 246, 0.2);
-    transform: translateY(-2px); /* Небольшой подъем карточки вверх */
+    transform: translateY(-2px);
 
     padding: var(--padding-base);
 }
 
-/* .item__text {
-
-} */
+.item__text {
+    width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}

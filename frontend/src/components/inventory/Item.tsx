@@ -62,8 +62,8 @@ export interface InventoryItem extends CaseItem {
 function Item({item, img='/default_skin.png'}: {item: CaseItem, img?: string}) {
     return (
         <div className="item" style={{border: `1px solid ${RarityColor[item.rarity]}`}}>
-            <img className="case_card__image" src={item.image_id? `/skins/${item.image_id}.png` : img} />
-            <div className='item__text'>{item.skin_name}</div>
+            <img className="item_card__image" src={item.image_id? `/skins/${item.image_id}.png` : img} />
+            <span className='item__text'>{item.skin_name}</span>
         </div>
     )
 }
@@ -71,8 +71,8 @@ function Item({item, img='/default_skin.png'}: {item: CaseItem, img?: string}) {
 export function IItem({item, onClick, is_chosen = false}: {item: InventoryItem, onClick: () => void, is_chosen: boolean}) {
     return (
         <div className={is_chosen ? 'chosen-item' : 'item'} onClick={() => onClick()} style={{border: `1px solid ${RarityColor[item.rarity]}`}}>
-            <img src={item.image_id? `/skins/${item.image_id}.png` : '/default_skin.png'} className="case_card__image" />
-            <div className='item__text'>{item.skin_name}</div>
+            <img src={item.image_id? `/skins/${item.image_id}.png` : '/default_skin.png'} className="item_card__image" />
+            <span className='item__text'>{item.skin_name}</span>
         </div>
     )
 }
