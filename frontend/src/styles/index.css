@@ -50,6 +50,7 @@ main {
 .padding-to-center {
     padding: 10vw;
     max-width: 80vw;
+    align-self: center;
 }
 
 .text-accent2 {
