@@ -8,11 +8,14 @@ interface ChosenContextType {
     clear: () => void
     winChance: number
     setWinChance: (_: number) => void
+    isSpinning: boolean
+    setIsSpinning: (_: boolean) => void
 }
 
 const ChosenItemsContext = createContext<ChosenContextType | null>(null);
 
 export function ChosenItemsProvider({ children }: { children: ReactNode }) {
+    const [isSpinning, setIsSpinning] = useState(false);
     const [chosenItems, setChosenItems] = useState<InventoryItem[]>([]);
     const [winChance, setWinChance] = useState<number>(0);
 
@@ -34,7 +37,7 @@ export function ChosenItemsProvider({ children }: { children: ReactNode }) {
     const clear = () => setChosenItems([]);
 
     return (
-        <ChosenItemsContext.Provider value={{ chosenItems, toggleItem, isChosen, clear, winChance, setWinChance }}>
+        <ChosenItemsContext.Provider value={{ chosenItems, toggleItem, isChosen, clear, winChance, setWinChance, isSpinning, setIsSpinning }}>
             {children}
         </ChosenItemsContext.Provider>
     );

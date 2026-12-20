@@ -8,9 +8,9 @@ import { useProfile } from "../helpers/useProfile";
 
 function Inventory({need_choose=false}) {
     const { userId } = useProfile()
-    const { toggleItem, isChosen } = (need_choose)
+    const { toggleItem, isChosen, isSpinning } = (need_choose)
         ? useChosenItems()
-        : {toggleItem: undefined, isChosen: undefined};
+        : {toggleItem: undefined, isChosen: undefined, isSpinning: undefined};
 
     if (userId === null) {
         return (
@@ -54,7 +54,7 @@ function Inventory({need_choose=false}) {
     ]
     return (
         <ItemGrid>
-            {items.map((item) => (<IItem item={item} is_chosen={(isChosen)? isChosen(item.id): false} onClick={toggleItem? (() => toggleItem(item)) : () => null}/>))}
+            {items.map((item) => (<IItem item={item} is_chosen={(isChosen)? isChosen(item.id): false} onClick={(!isSpinning && toggleItem)? (() => toggleItem(item)) : () => null}/>))}
         </ItemGrid>
     )
 }

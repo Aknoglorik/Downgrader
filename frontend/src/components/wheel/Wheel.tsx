@@ -143,11 +143,10 @@ function WheelButton({isSpinning, onClick}: {isSpinning: boolean, onClick: () =>
 
 
 function WheelOpener({thickness = 0.05}) {
-    const [isSpinning, setIsSpinning] = useState(false);
     const [rotation, setRotation] = useState(0);
     const [winner, setWinner] = useState<{item: WheelItem, iitem: InventoryItem | null} | null>(null);
     
-    const { chosenItems, toggleItem, clear, winChance, setWinChance } = useChosenItems();
+    const { isSpinning, setIsSpinning, chosenItems, toggleItem, clear, winChance, setWinChance } = useChosenItems();
 
     useEffect(() => {
         if (winChance <= 0) {
