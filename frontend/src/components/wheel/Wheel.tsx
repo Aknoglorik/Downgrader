@@ -126,10 +126,10 @@ function Wheel({items, thickness, isSpinning, rotation}: WheelProps) {
 }
 
 
-function ItemPlaceholder({item=null}: {item: InventoryItem | null}) {
+function ItemPlaceholder({item=null, img=undefined}: {item: InventoryItem | null, img?: string}) {
     if (!item)
-        return <Item item={{skin_name: 'placeholder', item_type: 'placeholder', rarity: 'ConsumerGrade', price: 0, chance: 0}} />
-    return <IItem item={item} is_chosen={false} onClick={() => null}/>
+        return <Item item={{skin_name: '', item_type: '', rarity: 'ConsumerGrade', price: 0, chance: 0}} img={img}/>
+    return <IItem item={item} is_chosen={false} onClick={() => null} />
 }
 
 
@@ -141,21 +141,46 @@ function WheelOpener({thickness = 0.1}) {
     const { chosenItems, toggleItem, clear } = useChosenItems();
 
     const win_or_lose_items: WheelItem[] = [
-        {name: 'win', color: 'var(--accent-1-clr)', chance: 0.25},
-        {name: 'lose', color: '#00000073', chance: 0.25},
+        {name: 'win', color: 'var(--accent-1-clr)', chance: 1},
+        {name: 'lose', color: '#00000073', chance: 1},
     ]
     useEffect(() => {
         fetch('/')
     }, [chosenItems])
 
     function spinWheel(items: WheelItem[]) {
-        return () => {
+        return async () => {
             if (isSpinning) return;
+
+            let response = await fetch('/api/open-downgrade/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({"skin_ids": chosenItems.map((item) => item.id)}),
+            });
+            if (!response.ok) return;
+            let data = await response.json()
+
+            response = await fetch('/api/inventory/skin', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({"skin_id": data.skin_instance_id}),
+            });
+            
+            let index = items.map((item) => item.name).indexOf(data.result);
+            let item = items[index]
+
+            if (!response.ok) return;
+            let iitem: InventoryItem = await response.json()
 
             setIsSpinning(true);
             setWinner(null)
 
-            const {item, index, iitem} = getWinner(items);
+            // const {item, index, iitem} = getWinner(items);
+
             let [angle1, angle2] = getItemAngles(items, index)
             
             let targetSectorAngle = angle1 + Math.random() * (angle2 - angle1);
@@ -200,8 +225,8 @@ function WheelOpener({thickness = 0.1}) {
 
             <ItemGrid>
                 {winner && winner.item.name==='win'  && <ItemPlaceholder item={winner.iitem} />}
-                {!winner && <div className="winner-banner"><ItemPlaceholder item={null}/></div>}
-                {winner && winner.item.name==='lose' && <ItemPlaceholder item={winner.iitem}/>}
+                {!winner && <ItemPlaceholder item={null} img='/winner_template.webp'/>}
+                {winner && winner.item.name==='lose' && <ItemPlaceholder item={null} img='/winner_template.webp'/>}
             </ItemGrid>
         </div>
     );

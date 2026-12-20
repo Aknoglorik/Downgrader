@@ -112,12 +112,23 @@ export default function CaseOpener({isLoading, caseInfo}: CaseOpenerProps) {
     const handleOpenCase = async () => {
         if (isSpinning) return;
 
+        let response = await fetch('/api/open-case/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({"how_many": 1, "case_type": caseInfo.name}),
+        });
+        if (!response.ok) return;
+        let data = await response.json()
+
         setIsSpinning(true);
         setWinner(null);
         setTransitionDuration(0);
         setTranslateX(0);
 
-        const winningItem = getRandomItem(caseInfo.items);
+        // const winningItem = getRandomItem(caseInfo.items);
+        const winningItem = data['skin'];
         if (winner) {
             const newTape = Array.from({ length: TOTAL_CARDS }, () => getRandomItem(caseInfo.items));
             newTape[WINNER_INDEX] = winningItem;
@@ -131,7 +142,6 @@ export default function CaseOpener({isLoading, caseInfo}: CaseOpenerProps) {
         // if (!winningItemResponse.ok) return;
         
         // let winningItem: CaseItem = await (winningItemResponse).json();
-        
 
         requestAnimationFrame(() => {
             requestAnimationFrame(() => {
@@ -159,6 +169,7 @@ export default function CaseOpener({isLoading, caseInfo}: CaseOpenerProps) {
         if (!winner) return;
 
         setWinner(null);
+        // fetch('')
         // TODO! POST SELL LAST ITEM
     };
 

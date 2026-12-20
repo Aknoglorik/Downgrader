@@ -40,11 +40,10 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
         setLogged(true)
         setBalance(Number(230))
         setName('Полубуббубуб')
-        console.log(name, balance);
         
         // setPicture()
         return true
-        let response = await fetch('/login/', {
+        let response = await fetch('/api/login/', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

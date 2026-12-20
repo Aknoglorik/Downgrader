@@ -52,7 +52,6 @@ function Inventory({need_choose=false}) {
                 chance: 10,
         }
     ]
-    console.log(toggleItem)
     return (
         <ItemGrid>
             {items.map((item) => (<IItem item={item} is_chosen={(isChosen)? isChosen(item.id): false} onClick={toggleItem? (() => toggleItem(item)) : () => null}/>))}

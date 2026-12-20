@@ -36,13 +36,10 @@ export interface InventoryItem {
 
 
 
-function Item({item}: {item: CaseItem}) {
+function Item({item, img='/default_skin.png'}: {item: CaseItem, img?: string}) {
     return (
         <div className="item">
-            <img
-                className="case_card__image"
-                style={{border: `1px solid ${RarityColor[item.rarity]}`, width: "100%", height: "100%"}}
-            />
+            <img className="case_card__image" src={img} />
             {item.skin_name}
         </div>
     )
@@ -51,10 +48,7 @@ function Item({item}: {item: CaseItem}) {
 export function IItem({item, onClick, is_chosen = false}: {item: InventoryItem, onClick: () => void, is_chosen: boolean}) {
     return (
         <div className={is_chosen ? 'chosen-item' : 'item'} onClick={() => onClick()} >
-            <img
-                className="case_card__image"
-                style={{border: `1px solid ${RarityColor[item.rarity]}`, width: "100%", height: "100%"}}
-            />
+            <img className="case_card__image" style={{border: `1px solid ${RarityColor[item.rarity]}`}} />
             {item.skin_name}
         </div>
     )

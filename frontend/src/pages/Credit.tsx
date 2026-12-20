@@ -1,12 +1,13 @@
+import { useProfile } from '@/components/helpers/useProfile';
 import React, { useState } from 'react';
 
 
 function PromoForm() {
     const [amount, setAmount] = useState('');
     const [promoCode, setPromoCode] = useState('');
-    // let {balance, setBalance} = useProfile()
+    let {setBalance} = useProfile()
 
-    const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         // @ts-ignore
         e.preventDefault();
 
@@ -16,6 +17,19 @@ function PromoForm() {
             alert('Пожалуйста, введите корректную сумму больше нуля.');
             return;
         }
+
+        let response = await fetch('/api/get-money-from-credite/',{
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({"amount": numericAmount, "promo_code": promoCode}),
+        });
+
+        if (!response.ok) return false;
+
+        let data = await response.json()
+        setBalance(data.balance);
     };
 
     return (
