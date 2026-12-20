@@ -2,29 +2,24 @@ import random
 from decimal import Decimal
 
 from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy import delete, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import get_db
-from app.models import ItemInstance, User
+from app.models import ItemInstance, ItemTemplate, User
 from app.routers.auth import _get_or_create_template
+from app.routers.inventory import _to_out
 from app.schemas import DowngradeRequest, DowngradeResponse
-from app.services.prices import price_for_rarity
 
 router = APIRouter(tags=["downgrade"])
 
-# Простая логика: чем дороже ставка, тем выше шанс победы.
-# Заглушка, потом можно усложнить.
-# Базовый шанс победы
-WIN_CHANCE_BASE = 0.5
+HOUSE_EDGE = Decimal("0.9")
 
-"""
-найти ставки → посчитать сумму → шанс от суммы → 
-удалить ставки → если проигрыш, вернуть lose; 
-если победа, создать новый инстанс и вернуть win + ID.
-(пока случайный шаблон, цена = половина ставки)
-"""
-# Берем инстансы по ID из ставки
+
+def _coefficient(chance_percent: int) -> Decimal:
+    return (Decimal(100) / Decimal(chance_percent)) * HOUSE_EDGE
+
+
 @router.post("/open-downgrade/", response_model=DowngradeResponse)
 async def open_downgrade(
     payload: DowngradeRequest, db: AsyncSession = Depends(get_db)
@@ -45,57 +40,47 @@ async def open_downgrade(
         Decimal(str((i.metadata_json or {}).get("price", 0))) for i in instances
     )
 
-    # Считаем суммарную стоимость ставки
-    # Чем больше ставишь — тем выше шанс (но не выше 0.9)
-    # 100$ - 0,6
-    # 100$ - 0,9
-    # 100$ - 0,9
-    # Зависит от WIN_CHANCE_BASE
-    win_chance = min(0.9, WIN_CHANCE_BASE + float(total_value) / 1000.0)
-    win = random.random() < win_chance
-
-    # Удаляем поставленные инстансы
+    # ставки сгорают в любом случае
     await db.execute(
         delete(ItemInstance).where(ItemInstance.id.in_(payload.skin_ids))
     )
 
-    # При поражении коммитим удаление, возвращаем lose, null 
+    win = random.random() < (payload.chance / 100.0)
+
     if not win:
         await db.commit()
-        return DowngradeResponse(result="lose", skin_instance_id=None)
+        return DowngradeResponse(result="lose", skin=None)
 
-    # При победе создаём новый инстанс (например, случайный из шаблонов)
-    # t_result = await db.execute(select(ItemInstance).limit(1))
-    # Заглушка: берём случайный шаблон из уже существующих, если есть
-    # (в идеале — из датасета/кейсов). Пока просто создаём дефолтный.
-    from app.models import ItemTemplate
+    k = _coefficient(payload.chance)
+    payout = total_value * k
 
-    # Нужно придумать по какой схеме выйгрыш
-    # Пока что берем рандомный или создаем P250 
-    t_result = await db.execute(select(ItemTemplate).limit(1))
+    # случайный шаблон
+    t_result = await db.execute(
+        select(ItemTemplate).order_by(func.random()).limit(1)
+    )
     template = t_result.scalar_one_or_none()
     if not template:
         template = await _get_or_create_template(
             db=db,
             skin_name="P250 | Sand Dune",
             item_type="Pistol",
-            rarity="Consumer",
+            rarity="Consumer Grade",
+            image_id="",
         )
 
-    # Создаем инстанс с ценой половины ставки (шиза, но это временно)
     new_instance = ItemInstance(
         template_id=template.id,
         user_id=user.id,
         metadata_json={
             "skin_float": 0.10,
             "skin_float_name": "Minimal Wear",
-            "price": float(price_for_rarity(template.rarity)),
+            "price": float(payout),
             "is_souvenir": False,
             "collection_name": None,
-    },
-)
+        },
+    )
     db.add(new_instance)
     await db.flush()
     await db.commit()
 
-    return DowngradeResponse(result="win", skin_instance_id=new_instance.id)
+    return DowngradeResponse(result="win", skin=_to_out(new_instance))

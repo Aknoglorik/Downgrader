@@ -1,67 +1,30 @@
+import json
 from decimal import Decimal
+from pathlib import Path
+from typing import Any
 
-# chance — доля (сумма по кейсу должна быть 1.0)
-CASES: dict[str, dict] = {
-    "starter": {
-        "name": "Starter Case",
-        "price": Decimal("10.00"),
-        "items": [
-            {
-                "skin_name": "P250 | Sand Dune",
-                "item_type": "Pistol",
-                "rarity": "Consumer",
-                "price": Decimal("0.50"),
-                "chance": 0.60,
-            },
-            {
-                "skin_name": "MP9 | Storm",
-                "item_type": "SMG",
-                "rarity": "Industrial",
-                "price": Decimal("1.20"),
-                "chance": 0.30,
-            },
-            {
-                "skin_name": "AK-47 | Redline",
-                "item_type": "Rifle",
-                "rarity": "Classified",
-                "price": Decimal("25.00"),
-                "chance": 0.10,
-            },
-        ],
-    },
-    "premium": {
-        "name": "Premium Case",
-        "price": Decimal("50.00"),
-        "items": [
-            {
-                "skin_name": "Glock-18 | Water Elemental",
-                "item_type": "Pistol",
-                "rarity": "Restricted",
-                "price": Decimal("8.00"),
-                "chance": 0.50,
-            },
-            {
-                "skin_name": "M4A4 | Asiimov",
-                "item_type": "Rifle",
-                "rarity": "Covert",
-                "price": Decimal("60.00"),
-                "chance": 0.35,
-            },
-            {
-                "skin_name": "AWP | Dragon Lore",
-                "item_type": "Sniper Rifle",
-                "rarity": "Covert",
-                "price": Decimal("1500.00"),
-                "chance": 0.15,
-            },
-        ],
-    },
-}
+DATA_PATH = Path(__file__).resolve().parent.parent / "data" / "cases.json"
 
 
-def get_all_cases() -> list[dict]:
-    return list(CASES.values())
+def _load_cases() -> list[dict[str, Any]]:
+    if not DATA_PATH.exists():
+        return []
+    raw = json.loads(DATA_PATH.read_text(encoding="utf-8"))
+    # приводим price к Decimal для удобства (Pydantic потом тоже приведёт)
+    for case in raw:
+        case["price"] = Decimal(str(case["price"]))
+        for item in case.get("items", []):
+            item["price"] = Decimal(str(item["price"]))
+    return raw
 
 
-def get_case(name: str) -> dict | None:
-    return CASES.get(name)
+_CASES: list[dict[str, Any]] = _load_cases()
+_CASES_BY_KEY: dict[str, dict[str, Any]] = {c["key"]: c for c in _CASES}
+
+
+def get_all_cases() -> list[dict[str, Any]]:
+    return list(_CASES)
+
+
+def get_case(key: str) -> dict[str, Any] | None:
+    return _CASES_BY_KEY.get(key)

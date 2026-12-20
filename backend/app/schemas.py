@@ -74,16 +74,23 @@ class CaseItem(BaseModel):
     rarity: str
     price: Decimal
     chance: float
+    image_id: str = ""
 
 
 class CaseOut(BaseModel):
+    key: str
     name: str
     price: Decimal
     items: list[CaseItem]
 
+class CaseShort(BaseModel):
+    key: str
+    name: str
+    price: Decimal
+
 
 class CasesListOut(BaseModel):
-    list: list[CaseOut]
+    list: list[CaseShort]
 
 
 class OpenCaseRequest(BaseModel):
@@ -97,13 +104,16 @@ class OpenCaseResponse(BaseModel):
 
 # ---------- Downgrade ----------
 
+ALLOWED_CHANCES = (1, 5, 10, 20, 50, 75, 90)
+
 class DowngradeRequest(BaseModel):
     skin_ids: list[int] = Field(..., min_length=1)
+    chance: Literal[1, 5, 10, 20, 50, 75, 90]
 
 
 class DowngradeResponse(BaseModel):
     result: Literal["win", "lose"]
-    skin_instance_id: Optional[int] = None
+    skin: Optional[ItemInstanceOut] = None
 
 
 # ---------- Credit ----------

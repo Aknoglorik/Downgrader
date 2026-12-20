@@ -1,0 +1,2161 @@
+[
+  {
+    "key": "china",
+    "name": "Nomber One",
+    "price": "100.00",
+    "items": [
+      {
+        "skin_name": "Stiletto Knife | Safari Mesh",
+        "item_type": "Stiletto Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.002976,
+        "image_id": "924"
+      },
+      {
+        "skin_name": "Talon Knife | Doppler Sapphire",
+        "item_type": "Talon Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.002976,
+        "image_id": "1052"
+      },
+      {
+        "skin_name": "AUG | Ricochet",
+        "item_type": "AUG",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.074405,
+        "image_id": "658"
+      },
+      {
+        "skin_name": "MP9 | Dry Season",
+        "item_type": "MP9",
+        "rarity": "Consumer Grade",
+        "price": "0.50",
+        "chance": 0.297619,
+        "image_id": "87"
+      },
+      {
+        "skin_name": "Five-SeveN | Fairy Tale",
+        "item_type": "Five-SeveN",
+        "rarity": "Classified",
+        "price": "20.00",
+        "chance": 0.011905,
+        "image_id": "1263"
+      },
+      {
+        "skin_name": "Galil AR | Sugar Rush",
+        "item_type": "Galil AR",
+        "rarity": "Classified",
+        "price": "20.00",
+        "chance": 0.011905,
+        "image_id": "861"
+      },
+      {
+        "skin_name": "Gut Knife | Doppler Sapphire",
+        "item_type": "Gut Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.002976,
+        "image_id": "507"
+      },
+      {
+        "skin_name": "G3SG1 | Flux",
+        "item_type": "G3SG1",
+        "rarity": "Classified",
+        "price": "20.00",
+        "chance": 0.011905,
+        "image_id": "638"
+      },
+      {
+        "skin_name": "Tec-9 | Nuclear Threat",
+        "item_type": "Tec-9",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.029762,
+        "image_id": "19"
+      },
+      {
+        "skin_name": "SCAR-20 | Sand Mesh",
+        "item_type": "SCAR-20",
+        "rarity": "Consumer Grade",
+        "price": "0.50",
+        "chance": 0.297619,
+        "image_id": "127"
+      },
+      {
+        "skin_name": "XM1014 | Blaze Orange",
+        "item_type": "XM1014",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.074405,
+        "image_id": "27"
+      },
+      {
+        "skin_name": "Tec-9 | Fubar",
+        "item_type": "Tec-9",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.074405,
+        "image_id": "1011"
+      },
+      {
+        "skin_name": "P250 | Nuclear Threat",
+        "item_type": "P250",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.029762,
+        "image_id": "20"
+      },
+      {
+        "skin_name": "SSG 08 | Orange Filigree",
+        "item_type": "SSG 08",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.074405,
+        "image_id": "1124"
+      },
+      {
+        "skin_name": "Bowie Knife | Stained",
+        "item_type": "Bowie Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.002975,
+        "image_id": "701"
+      }
+    ]
+  },
+  {
+    "key": "chipness",
+    "name": "Возьми телефон",
+    "price": "1500.00",
+    "items": [
+      {
+        "skin_name": "SSG 08 | Parallax",
+        "item_type": "SSG 08",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.031847,
+        "image_id": "1261"
+      },
+      {
+        "skin_name": "G3SG1 | Violet Murano",
+        "item_type": "G3SG1",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.079618,
+        "image_id": "1122"
+      },
+      {
+        "skin_name": "G3SG1 | VariCamo",
+        "item_type": "G3SG1",
+        "rarity": "Industrial Grade",
+        "price": "1.00",
+        "chance": 0.159236,
+        "image_id": "184"
+      },
+      {
+        "skin_name": "Flip Knife | Gamma Doppler Phase 4",
+        "item_type": "Flip Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.003185,
+        "image_id": "748"
+      },
+      {
+        "skin_name": "M249 | O.S.I.P.R.",
+        "item_type": "M249",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.079618,
+        "image_id": "1326"
+      },
+      {
+        "skin_name": "R8 Revolver | Grip",
+        "item_type": "R8 Revolver",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.079618,
+        "image_id": "886"
+      },
+      {
+        "skin_name": "Bayonet | Doppler Sapphire",
+        "item_type": "Bayonet",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.003185,
+        "image_id": "519"
+      },
+      {
+        "skin_name": "Navaja Knife | Doppler Sapphire",
+        "item_type": "Navaja Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.003185,
+        "image_id": "1040"
+      },
+      {
+        "skin_name": "PP-Bizon | Breaker Box",
+        "item_type": "PP-Bizon",
+        "rarity": "Industrial Grade",
+        "price": "1.00",
+        "chance": 0.159236,
+        "image_id": "1405"
+      },
+      {
+        "skin_name": "AWP | Lightning Strike",
+        "item_type": "AWP",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.003185,
+        "image_id": "70"
+      },
+      {
+        "skin_name": "Glock-18 | Pink DDPAT",
+        "item_type": "Glock-18",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.031847,
+        "image_id": "1375"
+      },
+      {
+        "skin_name": "PP-Bizon | Anolis",
+        "item_type": "PP-Bizon",
+        "rarity": "Consumer Grade",
+        "price": "0.50",
+        "chance": 0.318471,
+        "image_id": "1362"
+      },
+      {
+        "skin_name": "M9 Bayonet | Rust Coat",
+        "item_type": "M9 Bayonet",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.003185,
+        "image_id": "528"
+      },
+      {
+        "skin_name": "P90 | Blind Spot",
+        "item_type": "P90",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.031847,
+        "image_id": "233"
+      },
+      {
+        "skin_name": "CZ75-Auto | The Fuschia Is Now",
+        "item_type": "CZ75-Auto",
+        "rarity": "Classified",
+        "price": "20.00",
+        "chance": 0.012737,
+        "image_id": "246"
+      }
+    ]
+  },
+  {
+    "key": "fortnite",
+    "name": "Фортнайт",
+    "price": "230.00",
+    "items": [
+      {
+        "skin_name": "SG 553 | Wave Spray",
+        "item_type": "SG 553",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.062814,
+        "image_id": "99"
+      },
+      {
+        "skin_name": "Five-SeveN | Nightshade",
+        "item_type": "Five-SeveN",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.062814,
+        "image_id": "235"
+      },
+      {
+        "skin_name": "Dual Berettas | Balance",
+        "item_type": "Dual Berettas",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.062814,
+        "image_id": "1152"
+      },
+      {
+        "skin_name": "M249 | Deep Relief",
+        "item_type": "M249",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.062814,
+        "image_id": "1256"
+      },
+      {
+        "skin_name": "Nova | Wood Fired",
+        "item_type": "Nova",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.062814,
+        "image_id": "1007"
+      },
+      {
+        "skin_name": "Sawed-Off | Limelight",
+        "item_type": "Sawed-Off",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.025126,
+        "image_id": "725"
+      },
+      {
+        "skin_name": "Sawed-Off | Morris",
+        "item_type": "Sawed-Off",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.062814,
+        "image_id": "865"
+      },
+      {
+        "skin_name": "Glock-18 | Death Rattle",
+        "item_type": "Glock-18",
+        "rarity": "Industrial Grade",
+        "price": "1.00",
+        "chance": 0.125628,
+        "image_id": "348"
+      },
+      {
+        "skin_name": "Falchion Knife | Doppler Phase 1",
+        "item_type": "Falchion Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.002513,
+        "image_id": "831"
+      },
+      {
+        "skin_name": "FAMAS | Cyanospatter",
+        "item_type": "FAMAS",
+        "rarity": "Industrial Grade",
+        "price": "1.00",
+        "chance": 0.125628,
+        "image_id": "164"
+      },
+      {
+        "skin_name": "Glock-18 | Gamma Doppler Emerald",
+        "item_type": "Glock-18",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.002513,
+        "image_id": "1395"
+      },
+      {
+        "skin_name": "Negev | Man-o'-war",
+        "item_type": "Negev",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.062814,
+        "image_id": "546"
+      },
+      {
+        "skin_name": "MP9 | Slide",
+        "item_type": "MP9",
+        "rarity": "Consumer Grade",
+        "price": "0.50",
+        "chance": 0.251256,
+        "image_id": "988"
+      },
+      {
+        "skin_name": "Sawed-Off | Limelight",
+        "item_type": "Sawed-Off",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.025126,
+        "image_id": "725"
+      },
+      {
+        "skin_name": "M9 Bayonet | Safari Mesh",
+        "item_type": "M9 Bayonet",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.002512,
+        "image_id": "309"
+      }
+    ]
+  },
+  {
+    "key": "fortnite_waterlemon",
+    "name": "Арбузный Фортнайт",
+    "price": "200.00",
+    "items": [
+      {
+        "skin_name": "PP-Bizon | Cobalt Halftone",
+        "item_type": "PP-Bizon",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.13587,
+        "image_id": "215"
+      },
+      {
+        "skin_name": "P90 | Chopper",
+        "item_type": "P90",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.054348,
+        "image_id": "727"
+      },
+      {
+        "skin_name": "AWP | Elite Build",
+        "item_type": "AWP",
+        "rarity": "Classified",
+        "price": "20.00",
+        "chance": 0.021739,
+        "image_id": "685"
+      },
+      {
+        "skin_name": "AK-47 | Phantom Disruptor",
+        "item_type": "AK-47",
+        "rarity": "Classified",
+        "price": "20.00",
+        "chance": 0.021739,
+        "image_id": "1229"
+      },
+      {
+        "skin_name": "Karambit | Lore",
+        "item_type": "Karambit",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.005435,
+        "image_id": "740"
+      },
+      {
+        "skin_name": "MAC-10 | Last Dive",
+        "item_type": "MAC-10",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.054348,
+        "image_id": "810"
+      },
+      {
+        "skin_name": "P250 | Wingshot",
+        "item_type": "P250",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.054348,
+        "image_id": "636"
+      },
+      {
+        "skin_name": "G3SG1 | The Executioner",
+        "item_type": "G3SG1",
+        "rarity": "Classified",
+        "price": "20.00",
+        "chance": 0.021739,
+        "image_id": "671"
+      },
+      {
+        "skin_name": "R8 Revolver | Llama Cannon",
+        "item_type": "R8 Revolver",
+        "rarity": "Classified",
+        "price": "20.00",
+        "chance": 0.021739,
+        "image_id": "879"
+      },
+      {
+        "skin_name": "Desert Eagle | Bronze Deco",
+        "item_type": "Desert Eagle",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.13587,
+        "image_id": "548"
+      },
+      {
+        "skin_name": "MP7 | Teal Blossom",
+        "item_type": "MP7",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.13587,
+        "image_id": "1105"
+      },
+      {
+        "skin_name": "R8 Revolver | Phoenix Marker",
+        "item_type": "R8 Revolver",
+        "rarity": "Industrial Grade",
+        "price": "1.00",
+        "chance": 0.271739,
+        "image_id": "1294"
+      },
+      {
+        "skin_name": "Classic Knife | Night Stripe",
+        "item_type": "Classic Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.005435,
+        "image_id": "1092"
+      },
+      {
+        "skin_name": "M249 | Aztec",
+        "item_type": "M249",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.054348,
+        "image_id": "1071"
+      },
+      {
+        "skin_name": "Shadow Daggers | Marble Fade",
+        "item_type": "Shadow Daggers",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.005433,
+        "image_id": "844"
+      }
+    ]
+  },
+  {
+    "key": "holo",
+    "name": "Святой Теди",
+    "price": "10000.00",
+    "items": [
+      {
+        "skin_name": "USP-S | Whiteout",
+        "item_type": "USP-S",
+        "rarity": "Classified",
+        "price": "20.00",
+        "chance": 0.023392,
+        "image_id": "1394"
+      },
+      {
+        "skin_name": "Butterfly Knife | Urban Masked",
+        "item_type": "Butterfly Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.005848,
+        "image_id": "447"
+      },
+      {
+        "skin_name": "MP7 | Mischief",
+        "item_type": "MP7",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.146199,
+        "image_id": "1026"
+      },
+      {
+        "skin_name": "Flip Knife | Gamma Doppler Phase 4",
+        "item_type": "Flip Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.005848,
+        "image_id": "748"
+      },
+      {
+        "skin_name": "Karambit | Scorched",
+        "item_type": "Karambit",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.005848,
+        "image_id": "323"
+      },
+      {
+        "skin_name": "AWP | Gungnir",
+        "item_type": "AWP",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.005848,
+        "image_id": "1147"
+      },
+      {
+        "skin_name": "MP5-SD | Acid Wash",
+        "item_type": "MP5-SD",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.146199,
+        "image_id": "1148"
+      },
+      {
+        "skin_name": "Nova | Ghost Camo",
+        "item_type": "Nova",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.146199,
+        "image_id": "228"
+      },
+      {
+        "skin_name": "MAC-10 | Amber Fade",
+        "item_type": "MAC-10",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.146199,
+        "image_id": "172"
+      },
+      {
+        "skin_name": "Stiletto Knife | Doppler Black Pearl",
+        "item_type": "Stiletto Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.005848,
+        "image_id": "1046"
+      },
+      {
+        "skin_name": "Butterfly Knife | Crimson Web",
+        "item_type": "Butterfly Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.005848,
+        "image_id": "439"
+      },
+      {
+        "skin_name": "Bowie Knife | Case Hardened",
+        "item_type": "Bowie Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.005848,
+        "image_id": "693"
+      },
+      {
+        "skin_name": "Desert Eagle | Light Rail",
+        "item_type": "Desert Eagle",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.05848,
+        "image_id": "1031"
+      },
+      {
+        "skin_name": "MP9 | Capillary",
+        "item_type": "MP9",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.146199,
+        "image_id": "902"
+      },
+      {
+        "skin_name": "Sawed-Off | Fubar",
+        "item_type": "Sawed-Off",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.146197,
+        "image_id": "714"
+      }
+    ]
+  },
+  {
+    "key": "horse_x_horse",
+    "name": "Взаимопонимание",
+    "price": "500.00",
+    "items": [
+      {
+        "skin_name": "Navaja Knife | Marble Fade",
+        "item_type": "Navaja Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.003745,
+        "image_id": "1041"
+      },
+      {
+        "skin_name": "Talon Knife | Scorched",
+        "item_type": "Talon Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.003745,
+        "image_id": "964"
+      },
+      {
+        "skin_name": "Navaja Knife | Crimson Web",
+        "item_type": "Navaja Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.003745,
+        "image_id": "946"
+      },
+      {
+        "skin_name": "Talon Knife | Urban Masked",
+        "item_type": "Talon Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.003745,
+        "image_id": "967"
+      },
+      {
+        "skin_name": "Nomad Knife | Crimson Web",
+        "item_type": "Nomad Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.003745,
+        "image_id": "1173"
+      },
+      {
+        "skin_name": "AK-47 | Wild Lotus",
+        "item_type": "AK-47",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.003745,
+        "image_id": "1111"
+      },
+      {
+        "skin_name": "Five-SeveN | Buddy",
+        "item_type": "Five-SeveN",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.037453,
+        "image_id": "1073"
+      },
+      {
+        "skin_name": "Nova | Forest Leaves",
+        "item_type": "Nova",
+        "rarity": "Consumer Grade",
+        "price": "0.50",
+        "chance": 0.374532,
+        "image_id": "50"
+      },
+      {
+        "skin_name": "R8 Revolver | Grip",
+        "item_type": "R8 Revolver",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.093633,
+        "image_id": "886"
+      },
+      {
+        "skin_name": "CZ75-Auto | Tigris",
+        "item_type": "CZ75-Auto",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.037453,
+        "image_id": "384"
+      },
+      {
+        "skin_name": "Navaja Knife | Slaughter",
+        "item_type": "Navaja Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.003745,
+        "image_id": "952"
+      },
+      {
+        "skin_name": "Desert Eagle | Fennec Fox",
+        "item_type": "Desert Eagle",
+        "rarity": "Classified",
+        "price": "20.00",
+        "chance": 0.014981,
+        "image_id": "1378"
+      },
+      {
+        "skin_name": "SCAR-20 | Sand Mesh",
+        "item_type": "SCAR-20",
+        "rarity": "Consumer Grade",
+        "price": "0.50",
+        "chance": 0.374532,
+        "image_id": "127"
+      },
+      {
+        "skin_name": "Gut Knife | Gamma Doppler Phase 4",
+        "item_type": "Gut Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.003745,
+        "image_id": "749"
+      },
+      {
+        "skin_name": "Nova | Gila",
+        "item_type": "Nova",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.037456,
+        "image_id": "794"
+      }
+    ]
+  },
+  {
+    "key": "max",
+    "name": "Понторез",
+    "price": "40.00",
+    "items": [
+      {
+        "skin_name": "MAG-7 | Cinquedea",
+        "item_type": "MAG-7",
+        "rarity": "Classified",
+        "price": "20.00",
+        "chance": 0.015625,
+        "image_id": "1128"
+      },
+      {
+        "skin_name": "Galil AR | Sage Spray",
+        "item_type": "Galil AR",
+        "rarity": "Consumer Grade",
+        "price": "0.50",
+        "chance": 0.390625,
+        "image_id": "159"
+      },
+      {
+        "skin_name": "M4A1-S | Mecha Industries",
+        "item_type": "M4A1-S",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.003906,
+        "image_id": "720"
+      },
+      {
+        "skin_name": "Skeleton Knife | Boreal Forest",
+        "item_type": "Skeleton Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.003906,
+        "image_id": "1185"
+      },
+      {
+        "skin_name": "MP7 | Anodized Navy",
+        "item_type": "MP7",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.097656,
+        "image_id": "149"
+      },
+      {
+        "skin_name": "Karambit | Damascus Steel",
+        "item_type": "Karambit",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.003906,
+        "image_id": "530"
+      },
+      {
+        "skin_name": "P250 | Cassette",
+        "item_type": "P250",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.097656,
+        "image_id": "1238"
+      },
+      {
+        "skin_name": "AUG | Flame Jörmungandr",
+        "item_type": "AUG",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.039062,
+        "image_id": "1143"
+      },
+      {
+        "skin_name": "AUG | Chameleon",
+        "item_type": "AUG",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.003906,
+        "image_id": "261"
+      },
+      {
+        "skin_name": "Butterfly Knife | Doppler Sapphire",
+        "item_type": "Butterfly Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.003906,
+        "image_id": "825"
+      },
+      {
+        "skin_name": "P250 | Dark Filigree",
+        "item_type": "P250",
+        "rarity": "Industrial Grade",
+        "price": "1.00",
+        "chance": 0.195312,
+        "image_id": "1119"
+      },
+      {
+        "skin_name": "MP5-SD | Agent",
+        "item_type": "MP5-SD",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.039062,
+        "image_id": "1072"
+      },
+      {
+        "skin_name": "Falchion Knife | Blue Steel",
+        "item_type": "Falchion Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.003906,
+        "image_id": "614"
+      },
+      {
+        "skin_name": "Butterfly Knife | Lore",
+        "item_type": "Butterfly Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.003906,
+        "image_id": "1441"
+      },
+      {
+        "skin_name": "XM1014 | Scumbria",
+        "item_type": "XM1014",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.09766,
+        "image_id": "632"
+      }
+    ]
+  },
+  {
+    "key": "nice",
+    "name": "Супер-кейс",
+    "price": "150.00",
+    "items": [
+      {
+        "skin_name": "Karambit | Safari Mesh",
+        "item_type": "Karambit",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.00365,
+        "image_id": "322"
+      },
+      {
+        "skin_name": "Dual Berettas | Dezastre",
+        "item_type": "Dual Berettas",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.036496,
+        "image_id": "1259"
+      },
+      {
+        "skin_name": "Navaja Knife | Doppler Phase 4",
+        "item_type": "Navaja Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.00365,
+        "image_id": "1040"
+      },
+      {
+        "skin_name": "Bayonet | Doppler Phase 2",
+        "item_type": "Bayonet",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.00365,
+        "image_id": "519"
+      },
+      {
+        "skin_name": "Flip Knife | Forest DDPAT",
+        "item_type": "Flip Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.00365,
+        "image_id": "281"
+      },
+      {
+        "skin_name": "Five-SeveN | Withered Vine",
+        "item_type": "Five-SeveN",
+        "rarity": "Industrial Grade",
+        "price": "1.00",
+        "chance": 0.182482,
+        "image_id": "1349"
+      },
+      {
+        "skin_name": "P250 | Cartel",
+        "item_type": "P250",
+        "rarity": "Classified",
+        "price": "20.00",
+        "chance": 0.014599,
+        "image_id": "486"
+      },
+      {
+        "skin_name": "Dual Berettas | Urban Shock",
+        "item_type": "Dual Berettas",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.036496,
+        "image_id": "505"
+      },
+      {
+        "skin_name": "G3SG1 | Chronos",
+        "item_type": "G3SG1",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.036496,
+        "image_id": "593"
+      },
+      {
+        "skin_name": "Nova | Walnut",
+        "item_type": "Nova",
+        "rarity": "Consumer Grade",
+        "price": "0.50",
+        "chance": 0.364964,
+        "image_id": "34"
+      },
+      {
+        "skin_name": "XM1014 | VariCamo Blue",
+        "item_type": "XM1014",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.091241,
+        "image_id": "431"
+      },
+      {
+        "skin_name": "Sawed-Off | Zander",
+        "item_type": "Sawed-Off",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.091241,
+        "image_id": "807"
+      },
+      {
+        "skin_name": "Karambit | Safari Mesh",
+        "item_type": "Karambit",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.00365,
+        "image_id": "322"
+      },
+      {
+        "skin_name": "PP-Bizon | Fuel Rod",
+        "item_type": "PP-Bizon",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.036496,
+        "image_id": "663"
+      },
+      {
+        "skin_name": "Glock-18 | Catacombs",
+        "item_type": "Glock-18",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.091239,
+        "image_id": "496"
+      }
+    ]
+  },
+  {
+    "key": "squad",
+    "name": "Отряд",
+    "price": "600.00",
+    "items": [
+      {
+        "skin_name": "M4A4 | Converter",
+        "item_type": "M4A4",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.075301,
+        "image_id": "996"
+      },
+      {
+        "skin_name": "Flip Knife | Vanilla",
+        "item_type": "Flip Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.003012,
+        "image_id": "275"
+      },
+      {
+        "skin_name": "Flip Knife | Vanilla",
+        "item_type": "Flip Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.003012,
+        "image_id": "275"
+      },
+      {
+        "skin_name": "AK-47 | Bloodsport",
+        "item_type": "AK-47",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.003012,
+        "image_id": "816"
+      },
+      {
+        "skin_name": "Negev | Dazzle",
+        "item_type": "Negev",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.075301,
+        "image_id": "777"
+      },
+      {
+        "skin_name": "Negev | Bratatat",
+        "item_type": "Negev",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.075301,
+        "image_id": "459"
+      },
+      {
+        "skin_name": "G3SG1 | Stinger",
+        "item_type": "G3SG1",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.03012,
+        "image_id": "792"
+      },
+      {
+        "skin_name": "MAC-10 | Toybox",
+        "item_type": "MAC-10",
+        "rarity": "Classified",
+        "price": "20.00",
+        "chance": 0.012048,
+        "image_id": "1428"
+      },
+      {
+        "skin_name": "CZ75-Auto | Pole Position",
+        "item_type": "CZ75-Auto",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.03012,
+        "image_id": "542"
+      },
+      {
+        "skin_name": "XM1014 | Blue Tire",
+        "item_type": "XM1014",
+        "rarity": "Consumer Grade",
+        "price": "0.50",
+        "chance": 0.301205,
+        "image_id": "1399"
+      },
+      {
+        "skin_name": "Five-SeveN | Hot Shot",
+        "item_type": "Five-SeveN",
+        "rarity": "Industrial Grade",
+        "price": "1.00",
+        "chance": 0.150602,
+        "image_id": "476"
+      },
+      {
+        "skin_name": "MP7 | Cirrus",
+        "item_type": "MP7",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.075301,
+        "image_id": "786"
+      },
+      {
+        "skin_name": "Talon Knife | Doppler Phase 4",
+        "item_type": "Talon Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.003012,
+        "image_id": "1052"
+      },
+      {
+        "skin_name": "Nova | Candy Apple",
+        "item_type": "Nova",
+        "rarity": "Industrial Grade",
+        "price": "1.00",
+        "chance": 0.150602,
+        "image_id": "151"
+      },
+      {
+        "skin_name": "USP-S | Cortex",
+        "item_type": "USP-S",
+        "rarity": "Classified",
+        "price": "20.00",
+        "chance": 0.012051,
+        "image_id": "896"
+      }
+    ]
+  },
+  {
+    "key": "waterlemon",
+    "name": "Арбузный фреш",
+    "price": "8000.00",
+    "items": [
+      {
+        "skin_name": "MP7 | Guerrilla",
+        "item_type": "MP7",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.05102,
+        "image_id": "1419"
+      },
+      {
+        "skin_name": "MP9 | Wild Lily",
+        "item_type": "MP9",
+        "rarity": "Classified",
+        "price": "20.00",
+        "chance": 0.008163,
+        "image_id": "1110"
+      },
+      {
+        "skin_name": "Tec-9 | Phoenix Chalk",
+        "item_type": "Tec-9",
+        "rarity": "Consumer Grade",
+        "price": "0.50",
+        "chance": 0.204082,
+        "image_id": "1288"
+      },
+      {
+        "skin_name": "XM1014 | Grassland",
+        "item_type": "XM1014",
+        "rarity": "Consumer Grade",
+        "price": "0.50",
+        "chance": 0.204082,
+        "image_id": "31"
+      },
+      {
+        "skin_name": "Five-SeveN | Copper Galaxy",
+        "item_type": "Five-SeveN",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.020408,
+        "image_id": "245"
+      },
+      {
+        "skin_name": "XM1014 | Jungle",
+        "item_type": "XM1014",
+        "rarity": "Consumer Grade",
+        "price": "0.50",
+        "chance": 0.204082,
+        "image_id": "84"
+      },
+      {
+        "skin_name": "Tec-9 | Hades",
+        "item_type": "Tec-9",
+        "rarity": "Industrial Grade",
+        "price": "1.00",
+        "chance": 0.102041,
+        "image_id": "587"
+      },
+      {
+        "skin_name": "Desert Eagle | Blue Ply",
+        "item_type": "Desert Eagle",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.05102,
+        "image_id": "1220"
+      },
+      {
+        "skin_name": "Dual Berettas | Ventilators",
+        "item_type": "Dual Berettas",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.05102,
+        "image_id": "706"
+      },
+      {
+        "skin_name": "Skeleton Knife | Slaughter",
+        "item_type": "Skeleton Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.002041,
+        "image_id": "1180"
+      },
+      {
+        "skin_name": "USP-S | Dark Water",
+        "item_type": "USP-S",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.020408,
+        "image_id": "76"
+      },
+      {
+        "skin_name": "Desert Eagle | Sputnik",
+        "item_type": "Desert Eagle",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.05102,
+        "image_id": "1380"
+      },
+      {
+        "skin_name": "R8 Revolver | Llama Cannon",
+        "item_type": "R8 Revolver",
+        "rarity": "Classified",
+        "price": "20.00",
+        "chance": 0.008163,
+        "image_id": "879"
+      },
+      {
+        "skin_name": "Dual Berettas | Dezastre",
+        "item_type": "Dual Berettas",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.020408,
+        "image_id": "1259"
+      },
+      {
+        "skin_name": "Bowie Knife | Freehand",
+        "item_type": "Bowie Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.002042,
+        "image_id": "1434"
+      }
+    ]
+  },
+  {
+    "key": "asenezator",
+    "name": "Детская шалость",
+    "price": "10.00",
+    "items": [
+      {
+        "skin_name": "Nova | Caged Steel",
+        "item_type": "Nova",
+        "rarity": "Industrial Grade",
+        "price": "1.00",
+        "chance": 0.134409,
+        "image_id": "352"
+      },
+      {
+        "skin_name": "P90 | Shallow Grave",
+        "item_type": "P90",
+        "rarity": "Classified",
+        "price": "20.00",
+        "chance": 0.010753,
+        "image_id": "797"
+      },
+      {
+        "skin_name": "PP-Bizon | Embargo",
+        "item_type": "PP-Bizon",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.026882,
+        "image_id": "1155"
+      },
+      {
+        "skin_name": "Galil AR | VariCamo",
+        "item_type": "Galil AR",
+        "rarity": "Industrial Grade",
+        "price": "1.00",
+        "chance": 0.134409,
+        "image_id": "188"
+      },
+      {
+        "skin_name": "Desert Eagle | Emerald Jörmungandr",
+        "item_type": "Desert Eagle",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.026882,
+        "image_id": "1144"
+      },
+      {
+        "skin_name": "MAC-10 | Last Dive",
+        "item_type": "MAC-10",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.026882,
+        "image_id": "810"
+      },
+      {
+        "skin_name": "Karambit | Tiger Tooth",
+        "item_type": "Karambit",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.002688,
+        "image_id": "533"
+      },
+      {
+        "skin_name": "AWP | Asiimov",
+        "item_type": "AWP",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.002688,
+        "image_id": "260"
+      },
+      {
+        "skin_name": "R8 Revolver | Desert Brush",
+        "item_type": "R8 Revolver",
+        "rarity": "Consumer Grade",
+        "price": "0.50",
+        "chance": 0.268817,
+        "image_id": "1342"
+      },
+      {
+        "skin_name": "Glock-18 | Oxide Blaze",
+        "item_type": "Glock-18",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.067204,
+        "image_id": "1006"
+      },
+      {
+        "skin_name": "XM1014 | VariCamo Blue",
+        "item_type": "XM1014",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.067204,
+        "image_id": "431"
+      },
+      {
+        "skin_name": "P90 | Leather",
+        "item_type": "P90",
+        "rarity": "Industrial Grade",
+        "price": "1.00",
+        "chance": 0.134409,
+        "image_id": "390"
+      },
+      {
+        "skin_name": "Nomad Knife | Blue Steel",
+        "item_type": "Nomad Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.002688,
+        "image_id": "1168"
+      },
+      {
+        "skin_name": "PP-Bizon | Runic",
+        "item_type": "PP-Bizon",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.067204,
+        "image_id": "1240"
+      },
+      {
+        "skin_name": "CZ75-Auto | Tacticat",
+        "item_type": "CZ75-Auto",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.026881,
+        "image_id": "874"
+      }
+    ]
+  },
+  {
+    "key": "damir",
+    "name": "Темный кейс, на связи)",
+    "price": "169.00",
+    "items": [
+      {
+        "skin_name": "Stiletto Knife | Doppler Phase 3",
+        "item_type": "Stiletto Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.002618,
+        "image_id": "1046"
+      },
+      {
+        "skin_name": "Glock-18 | Blue Fissure",
+        "item_type": "Glock-18",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.065445,
+        "image_id": "241"
+      },
+      {
+        "skin_name": "FAMAS | Prime Conspiracy",
+        "item_type": "FAMAS",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.026178,
+        "image_id": "1281"
+      },
+      {
+        "skin_name": "SG 553 | Lush Ruins",
+        "item_type": "SG 553",
+        "rarity": "Consumer Grade",
+        "price": "0.50",
+        "chance": 0.26178,
+        "image_id": "1307"
+      },
+      {
+        "skin_name": "SG 553 | Tiger Moth",
+        "item_type": "SG 553",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.026178,
+        "image_id": "666"
+      },
+      {
+        "skin_name": "R8 Revolver | Bone Mask",
+        "item_type": "R8 Revolver",
+        "rarity": "Consumer Grade",
+        "price": "0.50",
+        "chance": 0.26178,
+        "image_id": "673"
+      },
+      {
+        "skin_name": "Negev | Terrain",
+        "item_type": "Negev",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.065445,
+        "image_id": "250"
+      },
+      {
+        "skin_name": "SSG 08 | Death's Head",
+        "item_type": "SSG 08",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.026178,
+        "image_id": "859"
+      },
+      {
+        "skin_name": "Navaja Knife | Fade",
+        "item_type": "Navaja Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.002618,
+        "image_id": "947"
+      },
+      {
+        "skin_name": "USP-S | Ancient Visions",
+        "item_type": "USP-S",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.026178,
+        "image_id": "1321"
+      },
+      {
+        "skin_name": "P250 | Bengal Tiger",
+        "item_type": "P250",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.065445,
+        "image_id": "1299"
+      },
+      {
+        "skin_name": "Huntsman Knife | Doppler Phase 3",
+        "item_type": "Huntsman Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.002618,
+        "image_id": "837"
+      },
+      {
+        "skin_name": "UMP-45 | Grand Prix",
+        "item_type": "UMP-45",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.026178,
+        "image_id": "541"
+      },
+      {
+        "skin_name": "Tec-9 | Rust Leaf",
+        "item_type": "Tec-9",
+        "rarity": "Industrial Grade",
+        "price": "1.00",
+        "chance": 0.13089,
+        "image_id": "1102"
+      },
+      {
+        "skin_name": "MP7 | Nemesis",
+        "item_type": "MP7",
+        "rarity": "Classified",
+        "price": "20.00",
+        "chance": 0.010471,
+        "image_id": "554"
+      }
+    ]
+  },
+  {
+    "key": "darth_igogo",
+    "name": "Кумыс кейс",
+    "price": "1000.00",
+    "items": [
+      {
+        "skin_name": "Dual Berettas | Twin Turbo",
+        "item_type": "Dual Berettas",
+        "rarity": "Classified",
+        "price": "20.00",
+        "chance": 0.034188,
+        "image_id": "1002"
+      },
+      {
+        "skin_name": "Bowie Knife | Crimson Web",
+        "item_type": "Bowie Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.008547,
+        "image_id": "694"
+      },
+      {
+        "skin_name": "Nova | Gila",
+        "item_type": "Nova",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.08547,
+        "image_id": "794"
+      },
+      {
+        "skin_name": "Gut Knife | Forest DDPAT",
+        "item_type": "Gut Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.008547,
+        "image_id": "268"
+      },
+      {
+        "skin_name": "Bayonet | Lore",
+        "item_type": "Bayonet",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.008547,
+        "image_id": "737"
+      },
+      {
+        "skin_name": "MP7 | Neon Ply",
+        "item_type": "MP7",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.08547,
+        "image_id": "1158"
+      },
+      {
+        "skin_name": "MAG-7 | Hard Water",
+        "item_type": "MAG-7",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.213675,
+        "image_id": "852"
+      },
+      {
+        "skin_name": "Stiletto Knife | Stained",
+        "item_type": "Stiletto Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.008547,
+        "image_id": "927"
+      },
+      {
+        "skin_name": "Galil AR | Stone Cold",
+        "item_type": "Galil AR",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.08547,
+        "image_id": "633"
+      },
+      {
+        "skin_name": "P250 | Bengal Tiger",
+        "item_type": "P250",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.213675,
+        "image_id": "1299"
+      },
+      {
+        "skin_name": "Dual Berettas | Demolition",
+        "item_type": "Dual Berettas",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.08547,
+        "image_id": "44"
+      },
+      {
+        "skin_name": "Bayonet | Doppler Ruby",
+        "item_type": "Bayonet",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.008547,
+        "image_id": "519"
+      },
+      {
+        "skin_name": "AWP | Elite Build",
+        "item_type": "AWP",
+        "rarity": "Classified",
+        "price": "20.00",
+        "chance": 0.034188,
+        "image_id": "685"
+      },
+      {
+        "skin_name": "SCAR-20 | Bloodsport",
+        "item_type": "SCAR-20",
+        "rarity": "Classified",
+        "price": "20.00",
+        "chance": 0.034188,
+        "image_id": "722"
+      },
+      {
+        "skin_name": "AK-47 | Safety Net",
+        "item_type": "AK-47",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.085471,
+        "image_id": "1001"
+      }
+    ]
+  },
+  {
+    "key": "nisha",
+    "name": "Ni'ша и Bear'дведь",
+    "price": "52.00",
+    "items": [
+      {
+        "skin_name": "PP-Bizon | Facility Sketch",
+        "item_type": "PP-Bizon",
+        "rarity": "Consumer Grade",
+        "price": "0.50",
+        "chance": 0.299401,
+        "image_id": "968"
+      },
+      {
+        "skin_name": "PP-Bizon | Runic",
+        "item_type": "PP-Bizon",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.07485,
+        "image_id": "1240"
+      },
+      {
+        "skin_name": "FAMAS | Roll Cage",
+        "item_type": "FAMAS",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.002994,
+        "image_id": "771"
+      },
+      {
+        "skin_name": "CZ75-Auto | Pole Position",
+        "item_type": "CZ75-Auto",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.02994,
+        "image_id": "542"
+      },
+      {
+        "skin_name": "Classic Knife | Safari Mesh",
+        "item_type": "Classic Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.002994,
+        "image_id": "1091"
+      },
+      {
+        "skin_name": "Galil AR | Amber Fade",
+        "item_type": "Galil AR",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.07485,
+        "image_id": "1354"
+      },
+      {
+        "skin_name": "SCAR-20 | Jungle Slipstream",
+        "item_type": "SCAR-20",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.07485,
+        "image_id": "871"
+      },
+      {
+        "skin_name": "MAC-10 | Aloha",
+        "item_type": "MAC-10",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.07485,
+        "image_id": "851"
+      },
+      {
+        "skin_name": "MP5-SD | Gauss",
+        "item_type": "MP5-SD",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.02994,
+        "image_id": "1032"
+      },
+      {
+        "skin_name": "MP9 | Bulldozer",
+        "item_type": "MP9",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.02994,
+        "image_id": "4"
+      },
+      {
+        "skin_name": "Galil AR | Dusk Ruins",
+        "item_type": "Galil AR",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.07485,
+        "image_id": "1317"
+      },
+      {
+        "skin_name": "Navaja Knife | Rust Coat",
+        "item_type": "Navaja Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.002994,
+        "image_id": "1042"
+      },
+      {
+        "skin_name": "P250 | Gunsmoke",
+        "item_type": "P250",
+        "rarity": "Industrial Grade",
+        "price": "1.00",
+        "chance": 0.149701,
+        "image_id": "37"
+      },
+      {
+        "skin_name": "Karambit | Vanilla",
+        "item_type": "Karambit",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.002994,
+        "image_id": "314"
+      },
+      {
+        "skin_name": "Tec-9 | Flash Out",
+        "item_type": "Tec-9",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.074852,
+        "image_id": "1065"
+      }
+    ]
+  },
+  {
+    "key": "we_are_the_best",
+    "name": "Кейс чемпион",
+    "price": "99.00",
+    "items": [
+      {
+        "skin_name": "MP9 | Green Plaid",
+        "item_type": "MP9",
+        "rarity": "Consumer Grade",
+        "price": "0.50",
+        "chance": 0.381679,
+        "image_id": "398"
+      },
+      {
+        "skin_name": "XM1014 | CaliCamo",
+        "item_type": "XM1014",
+        "rarity": "Industrial Grade",
+        "price": "1.00",
+        "chance": 0.19084,
+        "image_id": "137"
+      },
+      {
+        "skin_name": "P250 | Valence",
+        "item_type": "P250",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.09542,
+        "image_id": "547"
+      },
+      {
+        "skin_name": "USP-S | Serum",
+        "item_type": "USP-S",
+        "rarity": "Classified",
+        "price": "20.00",
+        "chance": 0.015267,
+        "image_id": "111"
+      },
+      {
+        "skin_name": "Falchion Knife | Doppler Phase 4",
+        "item_type": "Falchion Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.003817,
+        "image_id": "831"
+      },
+      {
+        "skin_name": "Gut Knife | Freehand",
+        "item_type": "Gut Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.003817,
+        "image_id": "764"
+      },
+      {
+        "skin_name": "Bowie Knife | Autotronic",
+        "item_type": "Bowie Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.003817,
+        "image_id": "1436"
+      },
+      {
+        "skin_name": "Nova | Hyper Beast",
+        "item_type": "Nova",
+        "rarity": "Classified",
+        "price": "20.00",
+        "chance": 0.015267,
+        "image_id": "687"
+      },
+      {
+        "skin_name": "MP7 | Cirrus",
+        "item_type": "MP7",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.09542,
+        "image_id": "786"
+      },
+      {
+        "skin_name": "MP9 | Hydra",
+        "item_type": "MP9",
+        "rarity": "Classified",
+        "price": "20.00",
+        "chance": 0.015267,
+        "image_id": "1076"
+      },
+      {
+        "skin_name": "Shadow Daggers | Scorched",
+        "item_type": "Shadow Daggers",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.003817,
+        "image_id": "651"
+      },
+      {
+        "skin_name": "SCAR-20 | Torn",
+        "item_type": "SCAR-20",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.09542,
+        "image_id": "1153"
+      },
+      {
+        "skin_name": "AWP | Neo-Noir",
+        "item_type": "AWP",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.003817,
+        "image_id": "1021"
+      },
+      {
+        "skin_name": "SG 553 | Pulse",
+        "item_type": "SG 553",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.038168,
+        "image_id": "254"
+      },
+      {
+        "skin_name": "M249 | Aztec",
+        "item_type": "M249",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.038167,
+        "image_id": "1071"
+      }
+    ]
+  },
+  {
+    "key": "nikitka",
+    "name": "Никитка в кейсе",
+    "price": "3000.00",
+    "items": [
+      {
+        "skin_name": "MP7 | Powercore",
+        "item_type": "MP7",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.039216,
+        "image_id": "910"
+      },
+      {
+        "skin_name": "P90 | Tiger Pit",
+        "item_type": "P90",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.098039,
+        "image_id": "1298"
+      },
+      {
+        "skin_name": "P2000 | Silver",
+        "item_type": "P2000",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.098039,
+        "image_id": "11"
+      },
+      {
+        "skin_name": "AK-47 | Rat Rod",
+        "item_type": "AK-47",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.039216,
+        "image_id": "1156"
+      },
+      {
+        "skin_name": "XM1014 | Teclu Burner",
+        "item_type": "XM1014",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.039216,
+        "image_id": "668"
+      },
+      {
+        "skin_name": "Shadow Daggers | Doppler Phase 2",
+        "item_type": "Shadow Daggers",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.003922,
+        "image_id": "843"
+      },
+      {
+        "skin_name": "Falchion Knife | Urban Masked",
+        "item_type": "Falchion Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.003922,
+        "image_id": "625"
+      },
+      {
+        "skin_name": "Talon Knife | Doppler Phase 4",
+        "item_type": "Talon Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.003922,
+        "image_id": "1052"
+      },
+      {
+        "skin_name": "AWP | Exoskeleton",
+        "item_type": "AWP",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.039216,
+        "image_id": "1258"
+      },
+      {
+        "skin_name": "G3SG1 | Azure Zebra",
+        "item_type": "G3SG1",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.098039,
+        "image_id": "231"
+      },
+      {
+        "skin_name": "Shadow Daggers | Fade",
+        "item_type": "Shadow Daggers",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.003922,
+        "image_id": "647"
+      },
+      {
+        "skin_name": "P90 | Astral Jörmungandr",
+        "item_type": "P90",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.039216,
+        "image_id": "1145"
+      },
+      {
+        "skin_name": "G3SG1 | Murky",
+        "item_type": "G3SG1",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.098039,
+        "image_id": "480"
+      },
+      {
+        "skin_name": "Dual Berettas | Oil Change",
+        "item_type": "Dual Berettas",
+        "rarity": "Consumer Grade",
+        "price": "0.50",
+        "chance": 0.392157,
+        "image_id": "1401"
+      },
+      {
+        "skin_name": "Five-SeveN | Angry Mob",
+        "item_type": "Five-SeveN",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.003919,
+        "image_id": "1037"
+      }
+    ]
+  },
+  {
+    "key": "spid",
+    "name": "Распространите 🤙🤙🤙🤙",
+    "price": "3000.00",
+    "items": [
+      {
+        "skin_name": "AUG | Radiation Hazard",
+        "item_type": "AUG",
+        "rarity": "Industrial Grade",
+        "price": "1.00",
+        "chance": 0.115207,
+        "image_id": "470"
+      },
+      {
+        "skin_name": "Five-SeveN | Neon Kimono",
+        "item_type": "Five-SeveN",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.023041,
+        "image_id": "607"
+      },
+      {
+        "skin_name": "Falchion Knife | Stained",
+        "item_type": "Falchion Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.002304,
+        "image_id": "624"
+      },
+      {
+        "skin_name": "Tec-9 | Tornado",
+        "item_type": "Tec-9",
+        "rarity": "Consumer Grade",
+        "price": "0.50",
+        "chance": 0.230415,
+        "image_id": "91"
+      },
+      {
+        "skin_name": "SCAR-20 | Palm",
+        "item_type": "SCAR-20",
+        "rarity": "Industrial Grade",
+        "price": "1.00",
+        "chance": 0.115207,
+        "image_id": "53"
+      },
+      {
+        "skin_name": "AWP | Dragon Lore",
+        "item_type": "AWP",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.002304,
+        "image_id": "405"
+      },
+      {
+        "skin_name": "M4A1-S | Blood Tiger",
+        "item_type": "M4A1-S",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.057604,
+        "image_id": "112"
+      },
+      {
+        "skin_name": "SG 553 | Ultraviolet",
+        "item_type": "SG 553",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.057604,
+        "image_id": "72"
+      },
+      {
+        "skin_name": "Karambit | Doppler Black Pearl",
+        "item_type": "Karambit",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.002304,
+        "image_id": "531"
+      },
+      {
+        "skin_name": "MAG-7 | Praetorian",
+        "item_type": "MAG-7",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.023041,
+        "image_id": "683"
+      },
+      {
+        "skin_name": "Nomad Knife | Safari Mesh",
+        "item_type": "Nomad Knife",
+        "rarity": "Covert",
+        "price": "60.00",
+        "chance": 0.002304,
+        "image_id": "1175"
+      },
+      {
+        "skin_name": "XM1014 | Slipstream",
+        "item_type": "XM1014",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.057604,
+        "image_id": "783"
+      },
+      {
+        "skin_name": "MP9 | Dark Age",
+        "item_type": "MP9",
+        "rarity": "Mil-Spec",
+        "price": "2.50",
+        "chance": 0.057604,
+        "image_id": "414"
+      },
+      {
+        "skin_name": "AK-47 | Slate",
+        "item_type": "AK-47",
+        "rarity": "Restricted",
+        "price": "7.00",
+        "chance": 0.023041,
+        "image_id": "1332"
+      },
+      {
+        "skin_name": "MAC-10 | Urban DDPAT",
+        "item_type": "MAC-10",
+        "rarity": "Consumer Grade",
+        "price": "0.50",
+        "chance": 0.230416,
+        "image_id": "42"
+      }
+    ]
+  }
+]

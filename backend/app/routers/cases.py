@@ -9,6 +9,7 @@ from app.database import get_db
 from app.models import ItemInstance, ItemTemplate, User
 from app.schemas import (
     CaseOut,
+    CaseShort,
     CasesListOut,
     ItemInstanceOut,
     ItemMetadata,
@@ -23,10 +24,14 @@ from app.services.prices import price_for_rarity
 router = APIRouter(tags=["cases"])
 
 
-# Список кейсов из cases_data.py (Шиза, но что поделать)
+# Список кейсов
 @router.get("/cases/", response_model=CasesListOut)
 async def list_cases():
-    return CasesListOut(list=get_all_cases())
+    cases = [
+        CaseShort(key=c["key"], name=c["name"], price=c["price"])
+        for c in get_all_cases()
+    ]
+    return CasesListOut(list=cases)
 
 
 # Возвращаем словарь кейса
@@ -77,6 +82,7 @@ async def open_case(payload: OpenCaseRequest, db: AsyncSession = Depends(get_db)
             skin_name=chosen["skin_name"],
             item_type=chosen["item_type"],
             rarity=chosen["rarity"],
+            image_id=chosen.get("image_id", ""),
         )
 
         # Создаем инстанс из выпавшего предмета
