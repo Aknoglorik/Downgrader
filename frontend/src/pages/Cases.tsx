@@ -10,14 +10,13 @@ function CasesPage() {
     const load_data = async () => {
         let response = await fetch('/api/cases/');
         let data: CaseOut[] = (await response.json())['list'];
-        console.log(data)
         setCases(data)
     }
 
     useEffect(() => {
             load_data()
     }, [])
-    console.log(cases)
+
     return (
         <main>
             <title>Лудка кейсов</title>

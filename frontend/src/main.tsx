@@ -12,6 +12,7 @@ import AboutPage from '@/pages/About'
 import FAQPage from '@/pages/FAQ'
 import InventoryPage from '@/pages/Inventory'
 import CreditPage from '@/pages/Credit'
+import LoginPage from '@/pages/Login'
 
 import '@/styles/variables.css'
 import '@/styles/index.css'
@@ -35,6 +36,7 @@ createRoot(document.getElementById('root')!).render(
                     <Route path='/about' element={ <DefaultPage page={ <AboutPage /> } /> }/>
 
                     {/* user pages */}
+                    <Route path='/login' element={ <DefaultPage page={ <LoginPage /> } /> }/>
                     <Route path='/inventory' element={ <DefaultPage page={ <InventoryPage /> } /> }/>
 
                     {/* user pages */}

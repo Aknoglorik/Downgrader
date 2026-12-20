@@ -19,7 +19,7 @@ function PromoForm() {
     };
 
     return (
-        <div style={{ maxWidth: '350px', margin: '20px auto', fontFamily: 'sans-serif' }}>
+        <div style={{ maxWidth: '350px', margin: '20px auto' }}>
             <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
                     <label htmlFor="amount">Сумма (₽):</label>
