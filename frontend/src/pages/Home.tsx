@@ -9,7 +9,7 @@ function HomePage() {
                 <div id="wrapper_video">
                     <img src="bgv2.webp" id="background_video"/>
                     <div id="wrapper_video__content">
-                        <NavLink to="/case" id="big_btn" style={{opacity: "75%"}}>Въебать все</NavLink>
+                        <NavLink to="/case" id="big_btn" style={{opacity: "75%"}}>Потерять все</NavLink>
                     </div>
                 </div>
                 <div className="y-spacer">
@@ -22,8 +22,8 @@ function HomePage() {
                     <img src="/dev.jpeg" className="big-logo" alt="2 Перца"/>
                     <h2 className='text-upper'>Крутые режимы</h2>
                     <p>Крутка (Картинка крутки)</p>
-                    <p>Даунгрейдер (Кратника дауна и грейдера)</p>
-                    <h2 className='text-upper'>Благославлены самим габеном</h2>
+                    <p>Даунгрейдер (Картинка дауна и грейдера)</p>
+                    <h2 className='text-upper'>Благословлены самим габеном</h2>
                     <img src="/gabe.jpg" className="big-logo" alt="2 Перца" width="400px"/>
                     <p>Фотку одобрения SteamAPI</p>
                     <h2 className='text-upper'>Быстрая поддержка</h2>
@@ -31,8 +31,8 @@ function HomePage() {
                     <h2 className='text-upper'>Надежная система</h2>
                     <p>Код где вместо токена используется user_id из localStorage</p>
 
-                    <h2 className='text-upper'>Не проеби момент</h2>
-                    <NavLink to="/case" id="big_btn">Въеби сейчас</NavLink>
+                    <h2 className='text-upper'>Не потеряй момент</h2>
+                    <NavLink to="/case" id="big_btn">Потерять сейчас</NavLink>
 
                 </div>
             </div>

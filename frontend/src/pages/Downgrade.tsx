@@ -8,7 +8,7 @@ function DowngradePage() {
         <main>
             <title>Даунгрейд</title>
             <h1>Даунгрейд</h1>
-            <p>Выберите до 3х предметов и укажите шанс выигыша</p>
+            <p>Выберите до 3х предметов и укажите шанс выигрыша</p>
             <ChosenItemsProvider>
                 <div className="row-flex">
                     <WheelOpener />

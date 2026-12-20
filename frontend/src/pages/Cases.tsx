@@ -1,15 +1,21 @@
 import CaseCard from "@/components/case/Card"
-import type { CaseOut } from "@/components/case/CaseOpener"
 import CaseCardGrid from "@/components/case/Grid"
 import { useEffect, useState } from "react"
 
 
+export interface CaseInfo {
+    key: string
+    name: string
+    price: string
+}
+
+
 function CasesPage() {
-    const [cases, setCases] = useState<CaseOut[] | null>(null)
+    const [cases, setCases] = useState<CaseInfo[] | null>(null)
     
     const load_data = async () => {
         let response = await fetch('/api/cases/');
-        let data: CaseOut[] = (await response.json())['list'];
+        let data: CaseInfo[] = (await response.json())['list'];
         setCases(data)
     }
 
@@ -24,7 +30,7 @@ function CasesPage() {
             <h1>Ограниченные кейсы</h1>
             <CaseCardGrid>
                 {cases && cases.map((item) => (
-                    <CaseCard key={item.name} id={item.name}/>
+                    <CaseCard key={item.key} id={item.key} name={item.name} price={item.price} />
                 ))}
             </CaseCardGrid>
         </main>

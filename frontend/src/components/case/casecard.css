@@ -7,18 +7,19 @@
 .case_card {
     display: flex;
     flex-direction: column;
-    padding: var(--padding-base);
     text-decoration: none;
     color: inherit;
-    
     height: calc(min(1vh, 1vw) * 30);
-    background-color: rgba(0, 0, 0, 0.245);
     border-radius: 10px;
+}
+
+.case_card span {
+    text-align: center;
 }
 
 .case_card__image {
     height: stretch;
-    max-height: 90%;
+    max-height: 80%;
     width: auto;
     object-fit: contain;
 }
@@ -158,6 +159,10 @@
 .winner-banner {
     padding: 16px 32px;
     animation: fadeIn 0.4s ease-out;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    align-items: center;
 }
 
 @keyframes fadeIn {

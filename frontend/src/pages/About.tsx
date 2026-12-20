@@ -5,7 +5,7 @@ function AboutPage() {
             <title>О нас</title>
             <h1>О нас</h1>
             <p>Мы команда разработчиков проекта Downgrader</p>
-            <p style={{marginBottom: '50px'}}>Наша цель благордная. Мы забираем излишки прогнившего общества. И отдаем наши родненькие ширпотребы</p>
+            <p style={{marginBottom: '50px'}}>Наша цель благородная. Мы забираем излишки прогнившего общества. И отдаем наши родненькие ширпотребы</p>
             <p className="center-text">Команда разработчиков</p>
             <table>
                 <thead>
@@ -32,10 +32,10 @@ function AboutPage() {
                     <tr>
                         <td><img className='ava' src="/mb.jpg"/></td>
                         <td>Черашев Илья</td>
-                        <td>devops + database</td>
+                        <td>Devops + Батя Никиты</td>
                         <td>example@mail.com</td>
                     </tr>
-                    <tr className="subhead center-text"><td colSpan={4}>Особая благодраность</td></tr>
+                    <tr className="subhead center-text"><td colSpan={4}>Особая благодарность</td></tr>
                     <tr>
                         <td><img className='ava' src="/nikita.png"/></td>
                         <td>Никитка</td>
@@ -49,9 +49,9 @@ function AboutPage() {
                         <td>example@mail.com</td>
                     </tr>
                     <tr>
-                        <td><img className='ava' src="/default_image.webp"/></td>
-                        <td>ФИО</td>
-                        <td>ДД</td>
+                        <td><img className='ava' src="/gabe.jpg"/></td>
+                        <td>Гейб Ньюел</td>
+                        <td>Создатель самого прибыльного лохотрона</td>
                         <td>example@mail.com</td>
                     </tr>
                 </tbody>

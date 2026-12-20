@@ -36,13 +36,12 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
     }
 
     async function login(steam_url: string) {
-        setUserId(1)
-        setLogged(true)
-        setBalance(Number(230))
-        setName('Полубуббубуб')
-        
+        // setUserId(1)
+        // setLogged(true)
+        // setBalance(Number(230))
+        // setName('Полубуббубуб')
         // setPicture()
-        return true
+        // return true
         let response = await fetch('/api/login/', {
             method: 'POST',
             headers: {
@@ -50,7 +49,7 @@ export function ProfileProvider({ children }: { children: ReactNode }) {
             },
             body: JSON.stringify({ steam_url: steam_url }),
         });
-        
+
         if (!response.ok) return false
         let data: {user_id: number, name: string, balance: string} = await response.json()
         setUserId(data.user_id)

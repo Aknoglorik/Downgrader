@@ -11,6 +11,11 @@ const STORAGE_KEY_OPEN = 'widget_is_open';
 const STORAGE_KEY_DRAFT = 'widget_draft';
 const STORAGE_KEY_MESSAGES = 'widget_messages';
 
+// Генерация UUIDv4 с фолбэком для небезопасного контекста (HTTP)
+const generateId = (): string => {
+    return `${Date.now()}-${Math.random().toString(36).substring(2, 11)}`;
+};
+
 export interface ChatMessage {
     id: string;
     sender: 'user' | 'bot';
@@ -99,7 +104,7 @@ export const NikitaProvider: React.FC<{ children: ReactNode }> = ({ children }) 
             if (!content || isLoading) return;
 
             const userMessage: ChatMessage = {
-                id: crypto.randomUUID(),
+                id: generateId(),
                 sender: 'user',
                 text: content,
                 timestamp: Date.now(),
@@ -135,7 +140,7 @@ export const NikitaProvider: React.FC<{ children: ReactNode }> = ({ children }) 
                         : data.reply ?? data.message ?? data.text ?? JSON.stringify(data);
 
                 const botMessage: ChatMessage = {
-                    id: crypto.randomUUID(),
+                    id: generateId(),
                     sender: 'bot',
                     text: String(replyText),
                     timestamp: Date.now(),

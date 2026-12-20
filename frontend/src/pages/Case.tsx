@@ -2,14 +2,20 @@ import CaseOpener from "@/components/case/CaseOpener"
 import ItemGrid from "@/components/inventory/ItemGrid"
 import { useEffect, useState } from "react";
 import { useParams } from "react-router"
-import type { CaseOut } from '@/components/case/CaseOpener'
-import Item from "@/components/inventory/Item";
+import Item, { type CaseItem } from "@/components/inventory/Item";
+import type { CaseInfo } from "./Cases";
+
+
+
+export interface DetailCaseInfo extends CaseInfo{
+    items: CaseItem[]
+}
 
 
 function OpenCasePage() {
     let { name } = useParams();
     const [isLoading, setIsLoading] = useState(true);
-    const [caseInfo, setCaseInfo] = useState<CaseOut | null>(null);
+    const [caseInfo, setCaseInfo] = useState<DetailCaseInfo | null>(null);
 
     
     if (!name) return null;
@@ -25,14 +31,6 @@ function OpenCasePage() {
                 setIsLoading(false);
             })
             .catch((_) => {
-                setCaseInfo({
-                    name: '404 case',
-                    price: 67,
-                    items: [
-                        {skin_name: '6', item_type: 'knife', rarity: "Covert", price: 10, chance: 50},
-                        {skin_name: '7', item_type: 'knife', rarity: "Covert", price: 10, chance: 50},
-                    ]
-                });
                 setIsLoading(false);
             });
     }, []);
@@ -41,10 +39,10 @@ function OpenCasePage() {
 
     return (
         <main>
-            <title>{`Кейсик #${name}`}</title>
+            <title>{`Кейсик #${caseInfo.name}`}</title>
             <div id="case-big-logo">
-                <h1>Кейсик #{name}</h1>
-                <img style={{border: "1px solid black", width: "80vw", height: "40vh"}} />
+                <h1>{caseInfo.name}</h1>
+                <img src={`/cases/${caseInfo.key}.png`} style={{width: "auto", height: "40vh"}} />
             </div>
             <CaseOpener isLoading={isLoading} caseInfo={caseInfo} />
             <ItemGrid>

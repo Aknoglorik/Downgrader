@@ -1,30 +1,41 @@
 import React, { useState, useRef } from 'react';
-import { RarityColor } from '@/components/inventory/Item';
-import type { CaseItem } from '@/components/inventory/Item';
+import { convertItem, RarityColor } from '@/components/inventory/Item';
+import type { CaseItem, Rarity } from '@/components/inventory/Item';
 
 import './casecard.css';
+import { useProfile } from '../helpers/useProfile';
+import type { DetailCaseInfo } from '@/pages/Case';
 
+
+interface MetaData {
+    skin_float: number
+    skin_float_name: string
+    price: string
+    is_souvenir: boolean
+    collection_name: string
+}
 
 export interface CaseOut {
-    name: string
-    price: number
-    items: CaseItem[]
+    id: number
+    template_id: number
+    skin_name: string
+    item_type: string
+    rarity: Rarity
+    image_id: string
+    metadata: MetaData
 }
 
 interface CaseOpenerProps {
     isLoading: boolean
-    caseInfo: CaseOut | null
+    caseInfo: DetailCaseInfo | null
 }
 
 
 function getRandomItem(items: CaseItem[]): CaseItem {
-    const rand = Math.random() * 100;
-    let cumulative = 0;
-    for (const item of items) {
-        cumulative += item.chance;
-        if (rand <= cumulative) return item;
-    }
-    return items[0];
+    let index = Math.trunc(Math.random() * items.length)
+    if (index >= items.length || index < 0)
+        return items[items.length - 1];
+    return items[index]
 };
 
 
@@ -32,7 +43,7 @@ const CARD_WIDTH = 160;
 const CARD_GAP = 10;
 const TOTAL_CARDS = 50;
 const WINNER_INDEX = 40;
-const OPEN_TIME = 1000;
+const OPEN_TIME = 8000;
 
 
 function Card({item}: {item: CaseItem}) {
@@ -46,7 +57,8 @@ function Card({item}: {item: CaseItem}) {
             }}
         >
             <div className="card-glow" style={{ backgroundColor: RarityColor[item.rarity] }} />
-            <span className="card-name">{item.skin_name}</span>
+            {/* <span className="card-name">{item.skin_name}</span> */}
+            <img src={`/skins/${item.image_id}.png`} className="case_card__image" />
         </div>
     )
 }
@@ -72,20 +84,21 @@ function Tape({ref, tape, translateX, transitionDuration}: {ref: React.RefObject
     )
 }
 
-function OpenCaseBtn({disabled, onClick}: {disabled: boolean, onClick: () => Promise<void>}) {
+function OpenCaseBtn({price, disabled, onClick}: {price: string, disabled: boolean, onClick: () => Promise<void>}) {
     return (
         <button className="open-btn" onClick={onClick} disabled={disabled}>
-            {disabled ? 'Открываем...' : 'Открыть кейс'}
+            {disabled ? 'Открываем...' : `${price}₽`}
         </button>
     )
 }
 
-function WinnerItemPlacement({item, openBtn, onSellClick}: {item: CaseItem, openBtn: React.JSX.Element, onSellClick: () => Promise<void>}) {
+function WinnerItemPlacement({item, openBtn, onSellClick}: {item: CaseOut, openBtn: React.JSX.Element, onSellClick: () => Promise<void>}) {
     return (
         <div className="winner-banner" style={{ borderColor: RarityColor[item.rarity] }}>
-            <h3>Вы выиграли: <span style={{ color: RarityColor[item.rarity] }}>{item.skin_name}</span>!</h3>
+            <img src={`/skins/${item.image_id!}.png`} className='case_card__image' style={{height: "200px"}}/>
+            <span style={{ color: RarityColor[item.rarity] }}>{item.skin_name}</span>
             <div className='winner-banner__buttons-wrapper'>
-                <button className="open-btn" onClick={onSellClick}>Продать</button>
+                <button className="open-btn" onClick={onSellClick}>Продать {item.metadata.price}₽</button>
                 {openBtn}
             </div>
         </div>
@@ -99,12 +112,14 @@ export default function CaseOpener({isLoading, caseInfo}: CaseOpenerProps) {
 
     const [tape, setTape] = useState<CaseItem[]>([]);
     const [isSpinning, setIsSpinning] = useState(false);
-    const [winner, setWinner] = useState<CaseItem | null>(null);
+    const [winner, setWinner] = useState<CaseOut | null>(null);
 
     const [translateX, setTranslateX] = useState(0);
     const [transitionDuration, setTransitionDuration] = useState(0);
 
     const containerRef = useRef<HTMLDivElement>(null);
+
+    const { fetchBalance, setBalance } = useProfile();
 
     if (tape.length < 1)
         setTape(Array.from({ length: TOTAL_CARDS }, () => getRandomItem(caseInfo.items)));
@@ -112,15 +127,17 @@ export default function CaseOpener({isLoading, caseInfo}: CaseOpenerProps) {
     const handleOpenCase = async () => {
         if (isSpinning) return;
 
+        console.log({"how_many": 1, "case_type": caseInfo.key})
         let response = await fetch('/api/open-case/', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
             },
-            body: JSON.stringify({"how_many": 1, "case_type": caseInfo.name}),
+            body: JSON.stringify({"how_many": 1, "case_type": caseInfo.key}),
         });
         if (!response.ok) return;
-        let data = await response.json()
+        let data: CaseOut[] = (await response.json())['skins']
+        fetchBalance()
 
         setIsSpinning(true);
         setWinner(null);
@@ -128,13 +145,14 @@ export default function CaseOpener({isLoading, caseInfo}: CaseOpenerProps) {
         setTranslateX(0);
 
         // const winningItem = getRandomItem(caseInfo.items);
-        const winningItem = data['skin'];
+        const winningItem = data[0];
+        console.log(winningItem)
         if (winner) {
             const newTape = Array.from({ length: TOTAL_CARDS }, () => getRandomItem(caseInfo.items));
-            newTape[WINNER_INDEX] = winningItem;
+            newTape[WINNER_INDEX] = convertItem(winningItem);
             setTape(newTape);
         } else {
-            tape[WINNER_INDEX] = winningItem;
+            tape[WINNER_INDEX] = convertItem(winningItem);
             setTape(tape)
         } 
 
@@ -167,13 +185,21 @@ export default function CaseOpener({isLoading, caseInfo}: CaseOpenerProps) {
 
     const handleSellWin = async () => {
         if (!winner) return;
-
+        
+        let response = await fetch('/api/inventory/sell/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({"skin_ids": [winner.id]}),
+        })
+        if (!response.ok) return;
+        let new_balance = (await response.json())['balance']
         setWinner(null);
-        // fetch('')
-        // TODO! POST SELL LAST ITEM
+        setBalance(new_balance);
     };
 
-    const open_btn = <OpenCaseBtn onClick={handleOpenCase} disabled={isSpinning} />;
+    const open_btn = <OpenCaseBtn price={caseInfo.price} onClick={handleOpenCase} disabled={isSpinning} />;
 
     return (
         <div className="case-wrapper">

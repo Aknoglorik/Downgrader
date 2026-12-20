@@ -6,14 +6,17 @@ import './casecard.css'
 
 interface CardProps {
     id: string
+    name: string
+    price: string
 }
 
 
-function Card({id}: CardProps) {
+function Card({id, name, price}: CardProps) {
     return (
         <NavLink className="case_card" to={`/case/${id}`}>
-            <img className="case_card__image" style={{border: "1px solid black", width: "100%", height: "100%"}} />
-            <span>Кейс {id}</span>
+            <span>{name}</span>
+            <img src={`/cases/${id}.png`} className="case_card__image" />
+            <span>{price}₽</span>
         </NavLink>
     )
 }
