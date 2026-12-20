@@ -9,6 +9,7 @@ from app.database import get_db
 from app.models import ItemInstance, User
 from app.routers.auth import _get_or_create_template
 from app.schemas import DowngradeRequest, DowngradeResponse
+from app.services.prices import price_for_rarity
 
 router = APIRouter(tags=["downgrade"])
 
@@ -88,11 +89,11 @@ async def open_downgrade(
         metadata_json={
             "skin_float": 0.10,
             "skin_float_name": "Minimal Wear",
-            "price": float(total_value * Decimal("0.5")),
+            "price": float(price_for_rarity(template.rarity)),
             "is_souvenir": False,
             "collection_name": None,
-        },
-    )
+    },
+)
     db.add(new_instance)
     await db.flush()
     await db.commit()

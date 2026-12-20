@@ -1,5 +1,7 @@
 import re
 from typing import Any
+from app.services.prices import price_for_rarity
+
 
 import httpx
 
@@ -129,10 +131,10 @@ async def fetch_steam_inventory(steam_id: str) -> list[dict[str, Any]]:
         metadata = {
             "skin_float": skin_float,
             "skin_float_name": exterior,
-            "price": 5.00,  # заглушка
+            "price": float(price_for_rarity(rarity)),
             "is_souvenir": "Souvenir" in raw_name,
             "collection_name": collection,
-        }
+}
 
         result.append({
             "skin_name": skin_name,

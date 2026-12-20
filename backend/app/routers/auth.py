@@ -21,6 +21,7 @@ async def _get_or_create_template(
     skin_name: str,
     item_type: str,
     rarity: str,
+    image_id: str = "",
 ) -> ItemTemplate:
     stmt = select(ItemTemplate).where(
         ItemTemplate.skin_name == skin_name,
@@ -35,6 +36,7 @@ async def _get_or_create_template(
         skin_name=skin_name,
         item_type=item_type,
         rarity=rarity,
+        image_id=image_id,
     )
     db.add(template)
     await db.flush()

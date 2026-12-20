@@ -18,6 +18,7 @@ from app.schemas import (
 from app.routers.auth import _get_or_create_template
 from app.routers.inventory import _to_out
 from app.services.cases_data import get_all_cases, get_case
+from app.services.prices import price_for_rarity
 
 router = APIRouter(tags=["cases"])
 
@@ -85,7 +86,7 @@ async def open_case(payload: OpenCaseRequest, db: AsyncSession = Depends(get_db)
             metadata_json={
                 "skin_float": 0.10,
                 "skin_float_name": "Minimal Wear",
-                "price": float(chosen["price"]),
+                "price": float(price_for_rarity(chosen["rarity"])),
                 "is_souvenir": False,
                 "collection_name": None,
             },
