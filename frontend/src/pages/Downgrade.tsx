@@ -15,7 +15,7 @@ function DowngradePage() {
                     </div>
                     <WheelOpener />
                 </div>
-                <hr />
+                <hr style={{marginTop: '100px'}}/>
                 <Inventory need_choose={true}/>
             </ChosenItemsProvider>
         </main>

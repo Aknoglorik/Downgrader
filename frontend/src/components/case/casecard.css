@@ -8,16 +8,17 @@
     display: flex;
     flex-direction: column;
     padding: var(--padding-base);
-    min-width: 25px;
-    min-height: 80px;
-    border: 1px solid black;
-    border-radius: 10px;
     text-decoration: none;
     color: inherit;
+    
+    height: calc(min(1vh, 1vw) * 30);
+    background-color: rgba(0, 0, 0, 0.245);
+    border-radius: 10px;
 }
 
 .case_card__image {
-    max-height: 100%;
+    height: stretch;
+    max-height: 90%;
     width: auto;
     object-fit: contain;
 }

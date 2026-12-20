@@ -3,6 +3,7 @@ import './item.css'
 
 
 export const RarityColor = {
+    None: '#fffffffff',
     ConsumerGrade: '#ffffff',
     IndustrialGrade: '#62c5fb',
     MilSpecGrade: '#4b69ff',
@@ -38,7 +39,7 @@ export interface InventoryItem {
 
 function Item({item, img='/default_skin.png'}: {item: CaseItem, img?: string}) {
     return (
-        <div className="item">
+        <div className="item" style={{border: `1px solid ${RarityColor[item.rarity]}`}}>
             <img className="case_card__image" src={img} />
             {item.skin_name}
         </div>
@@ -47,8 +48,8 @@ function Item({item, img='/default_skin.png'}: {item: CaseItem, img?: string}) {
 
 export function IItem({item, onClick, is_chosen = false}: {item: InventoryItem, onClick: () => void, is_chosen: boolean}) {
     return (
-        <div className={is_chosen ? 'chosen-item' : 'item'} onClick={() => onClick()} >
-            <img className="case_card__image" style={{border: `1px solid ${RarityColor[item.rarity]}`}} />
+        <div className={is_chosen ? 'chosen-item' : 'item'} onClick={() => onClick()} style={{border: `1px solid ${RarityColor[item.rarity]}`}}>
+            <img src='/default_skin.png' className="case_card__image" />
             {item.skin_name}
         </div>
     )

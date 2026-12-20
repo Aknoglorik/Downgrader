@@ -1,4 +1,3 @@
-import React from 'react';
 import { useProfile } from '../helpers/useProfile';
 import { NavLink } from 'react-router';
 import NavBar from '../navbar/NavBar';
@@ -8,11 +7,8 @@ import './header.css'
 
 
 function Header() {
-    let {logged, balance, logout, name} = useProfile();
+    let {logged, balance, name} = useProfile();
 
-    function onExit(_: React.MouseEvent<HTMLButtonElement>) {
-        logout()
-    }
     const active_link_class = "nav__link-active";
     const default_link_class = "nav__link";
 
@@ -31,6 +27,9 @@ function Header() {
                             <SteamIcon id="steam-logo" width="20" height="20"/>
                         </NavLink>
                     : <div className='right-side-wrapper'>
+                        <NavLink to='/credit' className={default_link_class}>
+                            <span>{balance}₽</span>
+                        </NavLink>
                         <NavLink to='/inventory' className={default_link_class}>
                             <div className='ava-name-wrapper'>
                                 <img className='ava' src='/default_image.webp' />
@@ -38,12 +37,6 @@ function Header() {
 
                             </div>
                         </NavLink>
-                        <NavLink to='/credit' className={default_link_class}>
-                            <span>{balance}₽</span>
-                        </NavLink>
-                        <button className="cta-btn" onClick={onExit}>
-                            <span>Выйти</span>
-                        </button>
                     </div>
             }
 

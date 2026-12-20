@@ -128,7 +128,7 @@ function Wheel({items, thickness, isSpinning, rotation}: WheelProps) {
 
 function ItemPlaceholder({item=null, img=undefined}: {item: InventoryItem | null, img?: string}) {
     if (!item)
-        return <Item item={{skin_name: '', item_type: '', rarity: 'ConsumerGrade', price: 0, chance: 0}} img={img}/>
+        return <Item item={{skin_name: '', item_type: '', rarity: 'None', price: 0, chance: 0}} img={img}/>
     return <IItem item={item} is_chosen={false} onClick={() => null} />
 }
 
